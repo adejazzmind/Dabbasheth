@@ -64,6 +64,45 @@ namespace Dabbasheth.Migrations
                     b.ToTable("chatmessages");
                 });
 
+            modelBuilder.Entity("Dabbasheth.Models.ContributionRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AmountPaid")
+                        .HasColumnType("numeric")
+                        .HasColumnName("amountpaid");
+
+                    b.Property<bool>("IsPaid")
+                        .HasColumnType("boolean")
+                        .HasColumnName("ispaid");
+
+                    b.Property<DateTime?>("PaidDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("paiddate");
+
+                    b.Property<string>("PeriodLabel")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("periodlabel");
+
+                    b.Property<int>("ThriftPlanId")
+                        .HasColumnType("integer")
+                        .HasColumnName("thriftplanid");
+
+                    b.HasKey("Id")
+                        .HasName("pk_contributionrecords");
+
+                    b.HasIndex("ThriftPlanId")
+                        .HasDatabaseName("ix_contributionrecords_thriftplanid");
+
+                    b.ToTable("contributionrecords");
+                });
+
             modelBuilder.Entity("Dabbasheth.Models.SupportTicket", b =>
                 {
                     b.Property<int>("Id")
@@ -230,6 +269,10 @@ namespace Dabbasheth.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("payoutorder");
 
+                    b.Property<int>("Slots")
+                        .HasColumnType("integer")
+                        .HasColumnName("slots");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("startdate");
@@ -394,6 +437,18 @@ namespace Dabbasheth.Migrations
                         .HasName("pk_wallets");
 
                     b.ToTable("wallets");
+                });
+
+            modelBuilder.Entity("Dabbasheth.Models.ContributionRecord", b =>
+                {
+                    b.HasOne("Dabbasheth.Models.ThriftPlan", "ThriftPlan")
+                        .WithMany()
+                        .HasForeignKey("ThriftPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_contributionrecords_thriftplans_thriftplanid");
+
+                    b.Navigation("ThriftPlan");
                 });
 
             modelBuilder.Entity("Dabbasheth.Models.ThriftPlan", b =>

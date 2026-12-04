@@ -27,6 +27,7 @@ namespace Dabbasheth.Models
         public string Status { get; set; } = "Active";
 
         public int? ThriftGroupId { get; set; }
+        public int Slots { get; set; } = 1;
         public int PayoutOrder { get; set; }
         public bool HasCollected { get; set; } = false;
         public DateTime? PayoutDate { get; set; }
@@ -35,3 +36,4 @@ namespace Dabbasheth.Models
         public ThriftGroup? ThriftGroup { get; set; }
     }
 }
+
