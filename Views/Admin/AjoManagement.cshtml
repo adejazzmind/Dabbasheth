@@ -2,173 +2,240 @@
 @{
     Layout = "_Layout"; ViewData["Title"] = "Ajo Engine";
 }
+<style>
+.am-page{padding:28px 32px}
+.am-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+.am-title{font-size:1.1rem;font-weight:800;color:var(--text);margin:0 0 4px}
+.am-sub{color:var(--muted);font-size:.85rem;margin:0}
+.am-newbtn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:99px;padding:12px 22px;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 8px 20px rgba(59,130,246,.3);transition:.2s}
+.am-newbtn:active{transform:scale(.96)}
+.am-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.am-stat{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:16px;text-align:center}
+.am-stat-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.am-stat-val{font-size:1.3rem;font-weight:800;color:var(--text)}
+.am-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px}
+.am-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:22px;transition:.2s}
+.am-card:hover{box-shadow:var(--glass-shadow)}
+.am-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px}
+.am-name{font-weight:800;font-size:1rem;color:var(--text);margin:0 0 6px}
+.am-type-badge{font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block}
+.am-pool{font-weight:800;font-size:1.1rem;color:var(--blue);margin:0}
+.am-pool-label{font-size:.7rem;color:var(--muted)}
+.am-mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.am-mini{background:var(--input-bg);border-radius:12px;padding:10px;text-align:center}
+.am-mini-label{font-size:.6rem;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.am-mini-val{font-weight:700;font-size:.85rem;color:var(--text)}
+.am-section-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:8px}
+.am-list{border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;margin-bottom:16px;max-height:220px;overflow-y:auto}
+.am-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--glass-border);font-size:.82rem;transition:.15s}
+.am-row:last-child{border-bottom:none}
+.am-row:hover{background:var(--hover-bg)}
+.am-order{font-weight:700;color:var(--blue);margin-right:8px}
+.am-email{color:var(--muted)}
+.am-paid{font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,.15);color:#10B981}
+.am-waiting{font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--input-bg);color:var(--muted)}
+.am-empty{text-align:center;padding:24px;color:var(--muted);font-size:.82rem}
+.am-progress-wrap{margin-bottom:16px}
+.am-progress-top{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+.am-progress-track{background:var(--input-bg);border-radius:99px;height:8px;overflow:hidden}
+.am-progress-fill{background:linear-gradient(135deg,var(--blue),var(--blue2));height:100%;border-radius:99px}
+.am-actions{display:flex;gap:10px}
+.am-btn{border:none;border-radius:99px;padding:10px 16px;font-size:.8rem;font-weight:700;cursor:pointer;flex:1;font-family:'Inter',sans-serif;transition:.2s}
+.am-btn:active{transform:scale(.96)}
+.am-add-btn{width:44px;height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:1rem;cursor:pointer;flex-shrink:0}
+.am-empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.am-empty-state i{font-size:2.5rem;opacity:.3;display:block;margin-bottom:12px}
+.am-modal-content{background:var(--card-bg);border:1px solid var(--border);color:var(--text)}
+.am-label{font-size:.75rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.am-input,.am-select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:14px;background:var(--input-bg);color:var(--text);font-size:.9rem;outline:none;transition:.2s;font-family:'Inter',sans-serif}
+.am-input:focus,.am-select:focus{border-color:var(--blue)}
+.am-deploy{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:99px;padding:14px;font-weight:700;width:100%;font-size:.9rem;cursor:pointer}
+.am-deploy:active{transform:scale(.98)}
+@@media(max-width:768px){.am-page{padding:16px}.am-grid{grid-template-columns:1fr}}
+</style>
 
-<div class="container-fluid p-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="am-page">
+    <div class="am-head">
         <div>
-            <h4 class="fw-bold mb-1">Ajo Group Engine</h4>
-            <p class="text-muted small mb-0">Manage rotational savings cycles and member slots.</p>
+            <h4 class="am-title"><i class="bi bi-arrow-repeat me-2" style="color:var(--blue)"></i>Ajo Group Engine</h4>
+            <p class="am-sub">Manage rotational savings, flat savings & slot-share cycles.</p>
         </div>
-        <button class="btn rounded-pill px-4 fw-bold text-white shadow-sm"
-                style="background:linear-gradient(135deg,#1A73E8,#00B4DB);"
-                data-bs-toggle="modal" data-bs-target="#newGroupModal">
+        <button class="am-newbtn" data-bs-toggle="modal" data-bs-target="#newGroupModal">
             <i class="bi bi-plus-lg me-1"></i> New Cycle
         </button>
     </div>
 
     @* ── STATS ── *@
-    <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
-                <small class="text-muted d-block fw-bold text-uppercase mb-1" style="font-size:0.62rem;">Active Cycles</small>
-                <h4 class="fw-bold mb-0">@(Model.AllThriftGroups?.Count ?? 0)</h4>
-            </div>
+    <div class="am-stats">
+        <div class="am-stat">
+            <div class="am-stat-label">Active Cycles</div>
+            <div class="am-stat-val">@(Model.AllThriftGroups?.Count ?? 0)</div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center">
-                <small class="text-muted d-block fw-bold text-uppercase mb-1" style="font-size:0.62rem;">Total Pool</small>
-                <h4 class="fw-bold mb-0 text-primary">
-                    ₦@((Model.AllThriftGroups?.Sum(g => g.CategoryAmount * (g.MemberPlans?.Count ?? 0)) ?? 0).ToString("N0"))
-                </h4>
+        <div class="am-stat">
+            <div class="am-stat-label">Total Pool</div>
+            <div class="am-stat-val" style="color:var(--blue)">
+                &#8358;@((Model.AllThriftGroups?.Sum(g => g.CategoryAmount * (g.MemberPlans?.Count ?? 0)) ?? 0).ToString("N0"))
             </div>
         </div>
     </div>
 
     @* ── GROUP CARDS ── *@
-    <div class="row g-4">
-        @if (Model.AllThriftGroups != null && Model.AllThriftGroups.Any())
-        {
+    @if (Model.AllThriftGroups != null && Model.AllThriftGroups.Any())
+    {
+        <div class="am-grid">
             @foreach (var group in Model.AllThriftGroups)
             {
-                <div class="col-12 col-xl-6">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white h-100">
-                        <div class="p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <h5 class="fw-bold mb-1">@group.GroupName</h5>
-                                    <span class="badge rounded-pill px-3"
-                                          style="background:rgba(26,115,232,0.1);color:#1A73E8;">@group.Status</span>
-                                </div>
-                                <div class="text-end">
-                                    <h4 class="fw-bold mb-0 text-primary">₦@((group.CategoryAmount * (group.MemberPlans?.Count ?? 0)).ToString("N0"))</h4>
-                                    <small class="text-muted">Total Pool</small>
-                                </div>
-                            </div>
+                var typeColor = group.GroupType switch { "Savings" => "#10B981", "SlotShare" => "#F59E0B", _ => "var(--blue)" };
+                var typeBg    = group.GroupType switch { "Savings" => "rgba(16,185,129,.15)", "SlotShare" => "rgba(245,158,11,.15)", _ => "rgba(59,130,246,.15)" };
+                var typeLabel = group.GroupType switch { "Savings" => "Savings", "SlotShare" => "Slot Share", _ => "Ajo (Rotational)" };
+                var filled    = group.MemberPlans?.Count ?? 0;
+                var totalSlots = group.TotalSlots ?? filled;
+                var pct       = totalSlots > 0 ? Math.Min(100, (int)Math.Round(100.0 * filled / totalSlots)) : 0;
 
-                            <div class="row g-2 mb-3">
-                                <div class="col-4 text-center p-2 rounded-3 bg-light">
-                                    <small class="text-muted d-block" style="font-size:0.65rem;">Monthly</small>
-                                    <span class="fw-bold small">₦@group.MonthlyContribution.ToString("N0")</span>
-                                </div>
-                                <div class="col-4 text-center p-2 rounded-3 bg-light">
-                                    <small class="text-muted d-block" style="font-size:0.65rem;">Slots</small>
-                                    <span class="fw-bold small">@(group.MemberPlans?.Count ?? 0)</span>
-                                </div>
-                                <div class="col-4 text-center p-2 rounded-3 bg-light">
-                                    <small class="text-muted d-block" style="font-size:0.65rem;">Term</small>
-                                    <span class="fw-bold small">@group.DurationMonths mo</span>
-                                </div>
-                            </div>
-
-                            @* Member Slot List *@
-                            <h6 class="fw-bold small text-muted text-uppercase mb-2" style="font-size:0.65rem;letter-spacing:1px;">Rotational Queue</h6>
-                            <div class="list-group list-group-flush border rounded-3 overflow-hidden mb-3">
-                                @if (group.MemberPlans != null && group.MemberPlans.Any())
-                                {
-                                    @foreach (var m in group.MemberPlans.OrderBy(x => x.PayoutOrder))
-                                    {
-                                        <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3 bg-transparent">
-                                            <div class="small">
-                                                <span class="fw-bold text-primary me-2">#@m.PayoutOrder</span>
-                                                <span class="text-muted">@m.UserEmail</span>
-                                            </div>
-                                            @if (m.HasCollected)
-                                            {
-                                                <span class="badge bg-success rounded-pill px-2"><i class="bi bi-check-lg"></i> Paid</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="badge bg-light text-muted border rounded-pill px-2">Waiting</span>
-                                            }
-                                        </div>
-                                    }
-                                }
-                                else
-                                {
-                                    <div class="p-3 text-center text-muted small">No members yet.</div>
-                                }
-                            </div>
-
-                            <div class="d-flex gap-2">
-                                <form asp-action="CloseGroup" method="post" class="flex-grow-1">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="groupId" value="@group.Id" />
-                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100 rounded-pill fw-bold"
-                                            onclick="return confirm('Terminate this cycle?')">
-                                        Terminate
-                                    </button>
-                                </form>
-                                <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm"
-                                        data-bs-toggle="modal" data-bs-target="#addMemberModal"
-                                        onclick="setGroupId(@group.Id)">
-                                    <i class="bi bi-person-plus-fill"></i>
-                                </button>
-                            </div>
+                <div class="am-card">
+                    <div class="am-card-top">
+                        <div>
+                            <h5 class="am-name">@group.GroupName</h5>
+                            <span class="am-type-badge" style="background:@typeBg;color:@typeColor">@typeLabel</span>
                         </div>
+                        <div class="text-end">
+                            <p class="am-pool">&#8358;@((group.CategoryAmount * filled).ToString("N0"))</p>
+                            <div class="am-pool-label">Total Pool</div>
+                        </div>
+                    </div>
+
+                    <div class="am-mini-row">
+                        <div class="am-mini">
+                            <div class="am-mini-label">Monthly</div>
+                            <div class="am-mini-val">&#8358;@group.MonthlyContribution.ToString("N0")</div>
+                        </div>
+                        <div class="am-mini">
+                            <div class="am-mini-label">Members</div>
+                            <div class="am-mini-val">@filled</div>
+                        </div>
+                        <div class="am-mini">
+                            <div class="am-mini-label">Term</div>
+                            <div class="am-mini-val">@group.DurationMonths mo</div>
+                        </div>
+                    </div>
+
+                    @if (group.GroupType == "SlotShare")
+                    {
+                        <div class="am-progress-wrap">
+                            <div class="am-progress-top"><span>Slots Filled</span><span>@filled / @totalSlots</span></div>
+                            <div class="am-progress-track"><div class="am-progress-fill" style="width:@pct%"></div></div>
+                        </div>
+                    }
+
+                    <div class="am-section-label">@(group.GroupType == "Ajo" ? "Rotational Queue" : group.GroupType == "SlotShare" ? "Slot Holders" : "Members")</div>
+                    <div class="am-list">
+                        @if (group.MemberPlans != null && group.MemberPlans.Any())
+                        {
+                            @foreach (var m in group.MemberPlans.OrderBy(x => x.PayoutOrder))
+                            {
+                                <div class="am-row">
+                                    <div>
+                                        @if (group.GroupType == "Ajo")
+                                        {
+                                            <span class="am-order">#@m.PayoutOrder</span>
+                                        }
+                                        <span class="am-email">@m.UserEmail</span>
+                                    </div>
+                                    @if (group.GroupType == "Ajo")
+                                    {
+                                        if (m.HasCollected)
+                                        {
+                                            <span class="am-paid"><i class="bi bi-check-lg"></i> Paid</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="am-waiting">Waiting</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="am-paid">@(group.GroupType == "SlotShare" ? "Slot Taken" : "Saving")</span>
+                                    }
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="am-empty">No members yet.</div>
+                        }
+                    </div>
+
+                    <div class="am-actions">
+                        <form asp-action="CloseGroup" method="post" style="flex:1">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="groupId" value="@group.Id" />
+                            <button type="submit" class="am-btn" style="background:rgba(239,68,68,.15);color:#EF4444;width:100%"
+                                    onclick="return confirm('Terminate this cycle?')">
+                                Terminate
+                            </button>
+                        </form>
+                        <button class="am-add-btn" data-bs-toggle="modal" data-bs-target="#addMemberModal" onclick="setGroupId(@group.Id)">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </button>
                     </div>
                 </div>
             }
-        }
-        else
-        {
-            <div class="col-12 text-center py-5 text-muted">
-                <i class="bi bi-diagram-3 display-1 opacity-25 d-block mb-3"></i>
-                No active cycles. Create one to begin.
-            </div>
-        }
-    </div>
+        </div>
+    }
+    else
+    {
+        <div class="am-empty-state">
+            <i class="bi bi-diagram-3"></i>
+            No active cycles. Create one to begin.
+        </div>
+    }
 </div>
 
 @* ── MODAL: New Group ── *@
 <div class="modal fade" id="newGroupModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-5 shadow-lg">
+        <div class="modal-content am-modal-content rounded-5 shadow-lg">
             <div class="modal-header border-0 p-4 pb-0">
-                <h5 class="fw-bold mb-0">Initialize Ajo Cycle</h5>
+                <h5 class="fw-bold mb-0" style="color:var(--text)">Initialize Cycle</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
                 <form asp-action="CreateThriftGroup" method="post">
                     @Html.AntiForgeryToken()
                     <div class="mb-3">
-                        <label class="small fw-bold text-muted mb-1">Group Name</label>
-                        <input type="text" name="GroupName" class="form-control bg-light border-0 py-3 rounded-4" placeholder="e.g. Ogba Market Hub" required />
+                        <label class="am-label">Group Name</label>
+                        <input type="text" name="GroupName" class="am-input" placeholder="e.g. Ogba Market Hub" required />
                     </div>
                     <div class="mb-3">
-                        <label class="small fw-bold text-muted mb-1">Category Amount</label>
-                        <select name="CategoryAmount" class="form-select bg-light border-0 py-3 rounded-4">
-                            <option value="100000">₦100,000</option>
-                            <option value="500000">₦500,000</option>
-                            <option value="1000000">₦1,000,000</option>
+                        <label class="am-label">Cycle Type</label>
+                        <select name="GroupType" class="am-select">
+                            <option value="Ajo">Ajo (Rotational Payout)</option>
+                            <option value="Savings">Savings (Flat Group Saving)</option>
+                            <option value="SlotShare">Slot Share (Fixed Slots)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="am-label">Category Amount</label>
+                        <select name="CategoryAmount" class="am-select">
+                            <option value="100000">&#8358;100,000</option>
+                            <option value="500000">&#8358;500,000</option>
+                            <option value="1000000">&#8358;1,000,000</option>
                         </select>
                     </div>
                     <div class="row g-2 mb-4">
                         <div class="col-6">
-                            <label class="small fw-bold text-muted mb-1">Duration</label>
-                            <select name="DurationMonths" class="form-select bg-light border-0 py-3 rounded-4">
+                            <label class="am-label">Duration</label>
+                            <select name="DurationMonths" class="am-select">
                                 <option value="10">10 Months</option>
                                 <option value="12">12 Months</option>
                             </select>
                         </div>
                         <div class="col-6">
-                            <label class="small fw-bold text-muted mb-1">Monthly Contribution</label>
-                            <input type="number" name="MonthlyContribution" class="form-control bg-light border-0 py-3 rounded-4" placeholder="₦10,000" required />
+                            <label class="am-label">Monthly Contribution</label>
+                            <input type="number" name="MonthlyContribution" class="am-input" placeholder="&#8358;10,000" required />
                         </div>
                     </div>
-                    <button type="submit" class="btn w-100 rounded-pill py-3 fw-bold text-white"
-                            style="background:linear-gradient(135deg,#1A73E8,#00B4DB);">
-                        Deploy Cycle
-                    </button>
+                    <button type="submit" class="am-deploy">Deploy Cycle</button>
                 </form>
             </div>
         </div>
@@ -178,9 +245,9 @@
 @* ── MODAL: Add Member ── *@
 <div class="modal fade" id="addMemberModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-5 shadow-lg">
+        <div class="modal-content am-modal-content rounded-5 shadow-lg">
             <div class="modal-header border-0 p-4 pb-0">
-                <h5 class="fw-bold mb-0">Add Member to Cycle</h5>
+                <h5 class="fw-bold mb-0" style="color:var(--text)">Add Member to Cycle</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
@@ -188,17 +255,14 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="ThriftGroupId" id="modalGroupId" />
                     <div class="mb-3">
-                        <label class="small fw-bold text-muted mb-1">Member Email</label>
-                        <input type="email" name="UserEmail" class="form-control bg-light border-0 py-3 rounded-4" placeholder="member@email.com" required />
+                        <label class="am-label">Member Email</label>
+                        <input type="email" name="UserEmail" class="am-input" placeholder="member@email.com" required />
                     </div>
                     <div class="mb-4">
-                        <label class="small fw-bold text-muted mb-1">Payout Slot #</label>
-                        <input type="number" name="PayoutOrder" class="form-control bg-light border-0 py-3 rounded-4" placeholder="e.g. 1" min="1" required />
+                        <label class="am-label">Payout Slot #</label>
+                        <input type="number" name="PayoutOrder" class="am-input" placeholder="e.g. 1" min="1" required />
                     </div>
-                    <button type="submit" class="btn w-100 rounded-pill py-3 fw-bold text-white"
-                            style="background:linear-gradient(135deg,#1A73E8,#00B4DB);">
-                        Confirm Slot
-                    </button>
+                    <button type="submit" class="am-deploy">Confirm Slot</button>
                 </form>
             </div>
         </div>
