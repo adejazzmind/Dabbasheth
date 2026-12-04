@@ -3,32 +3,32 @@
 <style>
 .px-page{padding:28px 32px}
 .page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
-.search-box{border:1.5px solid #E2E8F0;border-radius:12px;padding:10px 16px;font-size:.85rem;width:260px;outline:none;font-family:'Inter',sans-serif}
-.search-box:focus{border-color:#1A73E8}
-.section-card{background:#fff;border-radius:20px;border:1px solid #F1F5F9;overflow:hidden}
-.u-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #F8FAFC;transition:.15s}
+.search-box{border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:12px;padding:10px 16px;font-size:.85rem;width:260px;outline:none;font-family:'Inter',sans-serif}
+.search-box:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.section-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);overflow:hidden}
+.u-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border);transition:.15s}
 .u-row:last-child{border-bottom:none}
-.u-row:hover{background:#F8FAFC}
+.u-row:hover{background:var(--hover-bg)}
 .av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0}
 .badge-v{font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:4px}
 .action-btn{border:none;border-radius:10px;padding:7px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}
 .action-btn:hover{transform:translateY(-1px)}
-.bulk-bar{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.bulk-bar{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 @@media(max-width:768px){.px-page{padding:16px}.search-box{width:100%}.page-header{flex-direction:column;align-items:flex-start}.u-row{flex-direction:column;align-items:flex-start;gap:12px}}
 </style>
 
 <div class="px-page">
     <div class="page-header">
         <div>
-            <h4 style="font-weight:800;margin:0 0 4px">Customer Ledger</h4>
-            <p style="color:#64748B;font-size:.85rem;margin:0">@Model.Count() registered members</p>
+            <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)">Customer Ledger</h4>
+            <p style="color:var(--muted);font-size:.85rem;margin:0">@Model.Count() registered members</p>
         </div>
         <input class="search-box" type="text" id="searchInput" placeholder="🔍  Search by name or email..." oninput="filterTable()"/>
     </div>
 
     @* Bulk actions *@
     <div class="bulk-bar">
-        <span style="font-size:.82rem;font-weight:600;color:#1E40AF"><i class="bi bi-lightning-charge-fill me-2"></i>Bulk Actions</span>
+        <span style="font-size:.82rem;font-weight:600;color:var(--blue)"><i class="bi bi-lightning-charge-fill me-2"></i>Bulk Actions</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
             <form asp-action="VerifyAllUsers" method="post" style="display:inline">
                 @Html.AntiForgeryToken()
@@ -42,33 +42,33 @@
     <div class="section-card">
         <div id="userTable">
             @foreach(var user in Model){
-                var colors = new[]{"#1A73E8","#8B5CF6","#10B981","#F59E0B","#EF4444","#0EA5E9"};
+                var colors = new[]{"#3B82F6","#8B5CF6","#10B981","#F59E0B","#EF4444","#0EA5E9"};
                 var color  = colors[Math.Abs(user.Email.GetHashCode())%colors.Length];
                 <div class="u-row" data-name="@user.FullName.ToLower()" data-email="@user.Email.ToLower()">
                     <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0">
                         <div class="av" style="background:@color">@user.FullName[0].ToString().ToUpper()</div>
                         <div style="min-width:0">
-                            <div style="font-weight:600;font-size:.88rem;color:#0F172A">@user.FullName</div>
-                            <div style="font-size:.75rem;color:#94A3B8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@user.Email</div>
+                            <div style="font-weight:600;font-size:.88rem;color:var(--text)">@user.FullName</div>
+                            <div style="font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@user.Email</div>
                         </div>
                     </div>
                     <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap">
-                        <span class="badge-v" style="background:@(user.IsVerified?"#ECFDF5":"#FFFBEB");color:@(user.IsVerified?"#065F46":"#92400E")">
+                        <span class="badge-v" style="background:@(user.IsVerified?"rgba(16,185,129,.15)":"rgba(245,158,11,.15)");color:@(user.IsVerified?"#10B981":"#F59E0B")">
                             <i class="bi @(user.IsVerified?"bi-patch-check-fill":"bi-hourglass-split")"></i>
                             @(user.IsVerified?"Verified":"Pending")
                         </span>
-                        <span class="badge-v" style="background:@(user.Status=="Active"?"#ECFDF5":"#FEF2F2");color:@(user.Status=="Active"?"#065F46":"#991B1B")">
+                        <span class="badge-v" style="background:@(user.Status=="Active"?"rgba(16,185,129,.15)":"rgba(239,68,68,.15)");color:@(user.Status=="Active"?"#10B981":"#EF4444")">
                             @user.Status
                         </span>
-                        <a href="/Admin/ChatWith?customerEmail=@Uri.EscapeDataString(user.Email)" class="action-btn" style="background:#EFF6FF;color:#1A73E8;text-decoration:none">
+                        <a href="/Admin/ChatWith?customerEmail=@Uri.EscapeDataString(user.Email)" class="action-btn" style="background:rgba(59,130,246,.15);color:#3B82F6;text-decoration:none">
                             <i class="bi bi-chat-dots-fill me-1"></i>Chat
                         </a>
-                        <a href="/Admin/WalletControl" class="action-btn" style="background:#ECFDF5;color:#10B981;text-decoration:none">
+                        <a href="/Admin/WalletControl" class="action-btn" style="background:rgba(16,185,129,.15);color:#10B981;text-decoration:none">
                             <i class="bi bi-cash-coin me-1"></i>Wallet
                         </a>
                         <form asp-action="ToggleUserStatus" asp-route-id="@user.Id" method="post" style="display:inline">
                             @Html.AntiForgeryToken()
-                            <button class="action-btn" style="background:@(user.Status=="Active"?"#FEF2F2":"#ECFDF5");color:@(user.Status=="Active"?"#EF4444":"#10B981")">
+                            <button class="action-btn" style="background:@(user.Status=="Active"?"rgba(239,68,68,.15)":"rgba(16,185,129,.15)");color:@(user.Status=="Active"?"#EF4444":"#10B981")">
                                 <i class="bi @(user.Status=="Active"?"bi-snow":"bi-play-fill") me-1"></i>@(user.Status=="Active"?"Freeze":"Restore")
                             </button>
                         </form>
