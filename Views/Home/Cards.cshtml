@@ -1,54 +1,71 @@
 ﻿@{
     ViewData["Title"] = "Dabbasheth Cards";
 }
+<style>
+.cd-wrap{padding:16px 16px 90px}
+.cd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cd-head h2{font-weight:800;color:var(--text);font-size:1.3rem;margin:0}
+.cd-head a{color:#22C55E;text-decoration:none;font-weight:700;font-size:.85rem}
+.v-card{border-radius:22px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);color:#fff;padding:26px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.v-card::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 70%)}
+.v-top{display:flex;justify-content:space-between;margin-bottom:40px;position:relative;z-index:1}
+.v-top h5{font-weight:700;margin:0;font-size:1rem}
+.v-top i{font-size:1.4rem}
+.v-number{letter-spacing:4px;font-weight:800;margin-bottom:28px;font-size:1.3rem;position:relative;z-index:1}
+.v-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.v-bottom span{font-size:.82rem;opacity:.9}
+.v-bottom img{height:28px;opacity:.95}
+.feat-card{border-radius:22px;background:#12151c;color:#fff;padding:24px;margin-bottom:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.feat-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.feat-row:last-child{margin-bottom:0}
+.feat-row i{font-size:1.3rem;margin-top:2px}
+.feat-row h6{font-weight:700;margin:0 0 2px;font-size:.88rem}
+.feat-row small{color:#94A3B8;font-size:.76rem}
+.cta-btn{width:100%;border:none;border-radius:16px;padding:16px;font-weight:800;color:#04121F;background:linear-gradient(135deg,#00D09C,#00B4D8);box-shadow:0 12px 28px rgba(0,208,156,.4);cursor:pointer;transition:.2s;font-size:.95rem}
+.cta-btn:active{transform:scale(.97)}
+</style>
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">My Cards</h2>
-        <a href="#" class="text-success text-decoration-none fw-bold">Q&A</a>
+<div class="cd-wrap">
+    <div class="cd-head">
+        <h2>My Cards</h2>
+        <a href="#">Q&amp;A</a>
     </div>
 
-    <div class="card border-0 shadow-lg mb-4" style="border-radius: 20px; background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); color: white;">
-        <div class="card-body p-4">
-            <div class="d-flex justify-content-between mb-5">
-                <h5 class="fw-bold">Virtual Card</h5>
-                <i class="bi bi-wifi h4"></i>
+    <div class="v-card">
+        <div class="v-top">
+            <h5>Virtual Card</h5>
+            <i class="bi bi-wifi"></i>
+        </div>
+        <div class="v-number">**** **** **** 1234</div>
+        <div class="v-bottom">
+            <span>@ViewBag.UserEmail</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" alt="Mastercard" />
+        </div>
+    </div>
+
+    <div class="feat-card">
+        <div class="feat-row">
+            <i class="bi bi-lightning-charge-fill" style="color:#FBBF24"></i>
+            <div>
+                <h6>Instant Access</h6>
+                <small>Use it instantly after quick application.</small>
             </div>
-            <h3 class="mb-4" style="letter-spacing: 4px;">**** **** **** 1234</h3>
-            <div class="d-flex justify-content-between align-items-center">
-                <span>@ViewBag.UserEmail</span>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" style="height: 30px;">
+        </div>
+        <div class="feat-row">
+            <i class="bi bi-globe" style="color:#38BDF8"></i>
+            <div>
+                <h6>Accepted Everywhere</h6>
+                <small>Use on Netflix, Google Play, and Shein.</small>
+            </div>
+        </div>
+        <div class="feat-row">
+            <i class="bi bi-shield-lock-fill" style="color:#22C55E"></i>
+            <div>
+                <h6>Safe &amp; Secure</h6>
+                <small>CBN licensed and NDIC Insured.</small>
             </div>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm mb-4" style="border-radius: 20px; background-color: #1a1a1a; color: #fff;">
-        <div class="card-body p-4">
-            <div class="d-flex align-items-start mb-4">
-                <i class="bi bi-lightning-charge-fill text-warning h3 me-3"></i>
-                <div>
-                    <h6 class="fw-bold mb-1">Instant Access</h6>
-                    <small class="text-muted">Use it instantly after quick application.</small>
-                </div>
-            </div>
-            <div class="d-flex align-items-start mb-4">
-                <i class="bi bi-globe text-info h3 me-3"></i>
-                <div>
-                    <h6 class="fw-bold mb-1">Accepted Everywhere</h6>
-                    <small class="text-muted">Use on Netflix, Google Play, and Shein.</small>
-                </div>
-            </div>
-            <div class="d-flex align-items-start">
-                <i class="bi bi-shield-lock-fill text-success h3 me-3"></i>
-                <div>
-                    <h6 class="fw-bold mb-1">Safe & Secure</h6>
-                    <small class="text-muted">CBN licensed and NDIC Insured.</small>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <button class="btn btn-success btn-lg w-100 py-3 fw-bold" style="border-radius: 15px; background-color: #00d09c; border: none;">
-        Get It Now
-    </button>
+    <button class="cta-btn">Get It Now</button>
 </div>
