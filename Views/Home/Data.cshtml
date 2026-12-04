@@ -1,21 +1,40 @@
 ﻿@{
     Layout = "_Layout"; ViewData["Title"] = "Buy Data";
 }
+<style>
+.dt-wrap{padding:0 16px 90px}
+.dt-back{display:flex;align-items:center;gap:12px;padding:20px 0 16px}
+.dt-back a{color:var(--text);font-size:1.3rem;text-decoration:none;display:flex}
+.dt-back h5{margin:0;font-weight:800;color:var(--text);font-size:1.05rem}
+.dt-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:22px}
+.dt-label{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.5px}
+.dt-field{margin-bottom:18px}
+.dt-input{width:100%;border:1px solid var(--border);background:var(--input-bg);color:var(--text);padding:14px 16px;border-radius:14px;font-size:.9rem}
+.dt-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.plan-item{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:16px;border:1px solid var(--border);background:var(--input-bg);margin-bottom:10px;cursor:pointer;transition:.2s}
+.plan-item:hover{transform:translateY(-2px)}
+.plan-item.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(59,130,246,.25),var(--glass-shadow);background:var(--glass-bg)}
+.plan-size{font-weight:700;color:var(--text);margin:0;font-size:.88rem}
+.plan-sub{font-size:.72rem;color:var(--muted)}
+.plan-price{font-weight:800;color:var(--blue);font-size:.92rem}
+.submit-btn{width:100%;border:none;border-radius:99px;padding:15px;font-weight:800;color:#04121F;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 26px rgba(59,130,246,.4);cursor:pointer;transition:.2s;margin-top:6px;font-size:.92rem}
+.submit-btn:active{transform:scale(.97)}
+</style>
 
-<div class="container py-4" style="padding-bottom:90px!important;">
-    <div class="d-flex align-items-center mb-4">
-        <a href="/Home/Index" class="text-dark me-3 fs-4 text-decoration-none"><i class="bi bi-arrow-left"></i></a>
-        <h5 class="fw-bold mb-0">Buy Data Bundle</h5>
+<div class="dt-wrap">
+    <div class="dt-back">
+        <a href="/Home/Index"><i class="bi bi-arrow-left"></i></a>
+        <h5>Buy Data Bundle</h5>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+    <div class="dt-card">
         <form>
-            <div class="mb-3">
-                <label class="small fw-bold text-muted mb-1">Phone Number</label>
-                <input type="tel" class="form-control border-0 bg-light py-3 rounded-4" placeholder="08012345678" />
+            <div class="dt-field">
+                <label class="dt-label">Phone Number</label>
+                <input type="tel" class="dt-input" placeholder="08012345678" />
             </div>
-            <div class="mb-4">
-                <label class="small fw-bold text-muted mb-2 d-block">Select Plan</label>
+            <div class="dt-field">
+                <label class="dt-label">Select Plan</label>
                 @foreach (var plan in new[] {
                     new { Size="500MB", Days=14,  Price=300  },
                     new { Size="1.5GB", Days=30,  Price=1000 },
@@ -23,26 +42,22 @@
                     new { Size="10GB",  Days=30,  Price=3000 }
                 })
                 {
-                    <div class="d-flex justify-content-between align-items-center p-3 rounded-4 border mb-2"
-                         style="cursor:pointer;" onclick="selectPlan(this)">
+                    <div class="plan-item" onclick="selectPlan(this)">
                         <div>
-                            <p class="mb-0 fw-bold">@plan.Size / @plan.Days Days</p>
-                            <small class="text-muted">Standard Plan</small>
+                            <p class="plan-size">@plan.Size / @plan.Days Days</p>
+                            <span class="plan-sub">Standard Plan</span>
                         </div>
-                        <span class="fw-bold text-primary">₦@plan.Price.ToString("N0")</span>
+                        <span class="plan-price">₦@plan.Price.ToString("N0")</span>
                     </div>
                 }
             </div>
-            <button type="submit" class="btn w-100 rounded-pill py-3 fw-bold text-white"
-                    style="background:linear-gradient(135deg,#1A73E8,#00B4DB);">
-                Activate Bundle
-            </button>
+            <button type="submit" class="submit-btn">Activate Bundle</button>
         </form>
     </div>
 </div>
 <script>
     function selectPlan(el) {
-        document.querySelectorAll('[onclick^="selectPlan"]').forEach(e => e.classList.remove('border-primary'));
-        el.classList.add('border-primary');
+        document.querySelectorAll('.plan-item').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
     }
 </script>
