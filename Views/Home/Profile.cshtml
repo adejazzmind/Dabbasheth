@@ -2,59 +2,86 @@
     Layout = "_Layout";
     ViewData["Title"] = "Me";
 }
+<style>
+.prf-wrap{padding:0 0 90px}
+.prf-header{background:linear-gradient(135deg,var(--blue),var(--blue2));padding:28px 20px 34px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(59,130,246,.3)}
+.prf-header::before{content:'';position:absolute;top:-40px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 70%)}
+.prf-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.prf-user{display:flex;align-items:center;gap:14px}
+.prf-avatar{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.6);object-fit:cover}
+.prf-name{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.prf-tier{background:rgba(255,255,255,.92);color:#0F172A;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:4px}
+.prf-gear{color:#fff;font-size:1.3rem;text-decoration:none}
+.prf-body{padding:0 16px;margin-top:-18px;position:relative;z-index:2}
+.prf-bal{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;box-shadow:var(--glass-shadow)}
+.prf-bal small{color:var(--muted);font-size:.72rem;display:flex;align-items:center;gap:4px}
+.prf-bal h4{font-weight:800;color:var(--text);margin:4px 0 2px}
+.prf-bal .sub{color:#22C55E;font-size:.7rem}
+.prf-bal .shield{color:#22C55E;font-size:1.8rem}
+.prf-tip{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--text);font-size:.8rem}
+.prf-tip .view-btn{background:#22C55E;color:#fff;border:none;border-radius:99px;padding:7px 18px;font-weight:700;font-size:.78rem;cursor:pointer}
+.prf-list{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden}
+.prf-item{display:flex;align-items:center;padding:16px;text-decoration:none;border-bottom:1px solid var(--border);color:var(--text);transition:.15s}
+.prf-item:last-child{border-bottom:none}
+.prf-item:hover{background:var(--hover-bg)}
+.prf-item i:first-child{font-size:1.2rem;margin-right:14px;color:#22C55E}
+.prf-item span{flex:1;font-size:.88rem}
+.prf-item .chev{color:var(--muted);font-size:.9rem}
+.prf-item.danger i:first-child,.prf-item.danger span{color:#EF4444}
+</style>
 
-<div class="p-3" style="background: linear-gradient(to bottom, #00D09C 0%, var(--opay-bg) 100%);">
-    <div class="d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img src="https://ui-avatars.com/api/?name=Timi+Sax&background=111C44&color=fff" class="rounded-circle border border-2 border-white" width="60">
-            <div class="ms-3">
-                <h5 class="fw-bold mb-0">Hi, Timi sax</h5>
-                <span class="badge bg-white text-dark rounded-pill small"><i class="bi bi-gem text-primary"></i> Upgrade to Tier 3</span>
+<div class="prf-wrap">
+    <div class="prf-header">
+        <div class="prf-top">
+            <div class="prf-user">
+                <img src="https://ui-avatars.com/api/?name=@TempData.Peek("UserName")&background=111C44&color=fff" class="prf-avatar" width="58" />
+                <div>
+                    <h5 class="prf-name">Hi, @TempData.Peek("UserName")</h5>
+                    <span class="prf-tier"><i class="bi bi-gem" style="color:var(--blue)"></i> Upgrade to Tier 3</span>
+                </div>
             </div>
+            <i class="bi bi-gear prf-gear"></i>
         </div>
-        <i class="bi bi-gear h4 text-white"></i>
     </div>
-</div>
 
-<div class="mx-3 p-3 bg-white rounded-4 shadow-sm mb-3">
-    <div class="d-flex justify-content-between align-items-center">
-        <div>
-            <small class="text-muted">Total Balance <i class="bi bi-eye-slash"></i></small>
-            <h4 class="fw-bold mb-0">****</h4>
-            <small class="text-success small">Interest Credited Today ****</small>
+    <div class="prf-body">
+        <div class="prf-bal">
+            <div>
+                <small>Total Balance <i class="bi bi-eye-slash"></i></small>
+                <h4>****</h4>
+                <div class="sub">Interest Credited Today ****</div>
+            </div>
+            <i class="bi bi-shield-check shield"></i>
         </div>
-        <div class="text-success h1"><i class="bi bi-shield-check"></i></div>
-    </div>
-</div>
 
-<div class="mx-3 mb-3">
-    <div class="alert bg-soft-success border-0 d-flex justify-content-between align-items-center rounded-4 p-3">
-        <div class="small">
-            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
-            <strong>3 Safety Tips</strong><br>Make your account more secure.
+        <div class="prf-tip">
+            <div>
+                <i class="bi bi-exclamation-triangle-fill" style="color:#F59E0B"></i>
+                <strong>3 Safety Tips</strong><br />Make your account more secure.
+            </div>
+            <button class="view-btn">View</button>
         </div>
-        <button class="btn btn-success btn-sm rounded-pill px-3">View</button>
-    </div>
-</div>
 
-<div class="mx-3 bg-white rounded-4 shadow-sm overflow-hidden mb-5">
-    <a href="#" class="d-flex align-items-center p-3 text-decoration-none border-bottom">
-        <i class="bi bi-list-ul text-success h4 mb-0 me-3"></i>
-        <div class="flex-grow-1 text-dark">Transaction History</div>
-        <i class="bi bi-chevron-right text-muted"></i>
-    </a>
-    <a href="#" class="d-flex align-items-center p-3 text-decoration-none border-bottom">
-        <i class="bi bi-speedometer2 text-success h4 mb-0 me-3"></i>
-        <div class="flex-grow-1 text-dark">Account Limits</div>
-        <i class="bi bi-chevron-right text-muted"></i>
-    </a>
-    <a href="#" class="d-flex align-items-center p-3 text-decoration-none border-bottom">
-        <i class="bi bi-credit-card text-success h4 mb-0 me-3"></i>
-        <div class="flex-grow-1 text-dark">Bank Card/Account</div>
-        <i class="bi bi-chevron-right text-muted"></i>
-    </a>
-    <a href="@Url.Action("Logout", "Account")" class="d-flex align-items-center p-3 text-decoration-none">
-        <i class="bi bi-box-arrow-right text-danger h4 mb-0 me-3"></i>
-        <div class="flex-grow-1 text-danger fw-bold">Sign Out</div>
-    </a>
+        <div class="prf-list">
+            <a href="#" class="prf-item">
+                <i class="bi bi-list-ul"></i>
+                <span>Transaction History</span>
+                <i class="bi bi-chevron-right chev"></i>
+            </a>
+            <a href="#" class="prf-item">
+                <i class="bi bi-speedometer2"></i>
+                <span>Account Limits</span>
+                <i class="bi bi-chevron-right chev"></i>
+            </a>
+            <a href="#" class="prf-item">
+                <i class="bi bi-credit-card"></i>
+                <span>Bank Card/Account</span>
+                <i class="bi bi-chevron-right chev"></i>
+            </a>
+            <a href="@Url.Action("Logout", "Account")" class="prf-item danger">
+                <i class="bi bi-box-arrow-right"></i>
+                <span style="font-weight:700">Sign Out</span>
+            </a>
+        </div>
+    </div>
 </div>
