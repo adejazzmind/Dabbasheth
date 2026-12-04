@@ -3,24 +3,45 @@
     ViewData["Title"] = "Withdraw Funds";
     decimal balance = ViewBag.Balance ?? 0m;
 }
+<style>
+.wd-wrap{padding:0 16px 90px}
+.wd-back{display:flex;align-items:center;gap:12px;padding:20px 0 16px}
+.wd-back a{color:var(--text);font-size:1.3rem;text-decoration:none;display:flex}
+.wd-back h5{margin:0;font-weight:800;color:var(--text);font-size:1.05rem}
+.wd-bal{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:24px;text-align:center;margin-bottom:18px}
+.wd-bal small{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+.wd-bal h2{font-weight:800;color:#22C55E;margin:6px 0 0;font-size:1.8rem}
+.wd-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:22px}
+.wd-label{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.5px}
+.wd-field{margin-bottom:16px}
+.wd-input,.wd-select{width:100%;border:1px solid var(--border);background:var(--input-bg);color:var(--text);padding:14px 16px;border-radius:14px;font-size:.9rem}
+.wd-input:focus,.wd-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.wd-amt-wrap{position:relative}
+.wd-amt-wrap .naira{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:800;color:#F59E0B;pointer-events:none}
+.wd-amt-wrap input{padding-left:34px}
+.submit-btn{width:100%;border:none;border-radius:99px;padding:15px;font-weight:800;color:#04121F;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 26px rgba(59,130,246,.4);cursor:pointer;transition:.2s;margin-top:6px;font-size:.92rem}
+.submit-btn:active{transform:scale(.97)}
+.wd-notice{margin-top:16px;padding:14px 16px;border-radius:16px;display:flex;align-items:flex-start;gap:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--text);font-size:.8rem}
+.wd-notice i{color:#F59E0B;margin-top:1px}
+</style>
 
-<div class="container py-4 animate__animated animate__fadeInUp" style="padding-bottom:90px!important;">
-    <div class="d-flex align-items-center mb-4">
-        <a href="/Home/Index" class="text-dark me-3 fs-4 text-decoration-none"><i class="bi bi-arrow-left"></i></a>
-        <h5 class="fw-bold mb-0">Withdraw Funds</h5>
+<div class="wd-wrap">
+    <div class="wd-back">
+        <a href="/Home/Index"><i class="bi bi-arrow-left"></i></a>
+        <h5>Withdraw Funds</h5>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-center bg-white">
-        <small class="text-muted text-uppercase fw-bold" style="font-size:0.65rem;letter-spacing:1px;">Available Balance</small>
-        <h2 class="fw-bold mt-1 text-success">₦@balance.ToString("N2")</h2>
+    <div class="wd-bal">
+        <small>Available Balance</small>
+        <h2>₦@balance.ToString("N2")</h2>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+    <div class="wd-card">
         <form asp-action="SubmitWithdrawal" asp-controller="Home" method="post">
             @Html.AntiForgeryToken()
-            <div class="mb-3">
-                <label class="small fw-bold text-muted mb-1">Destination Bank</label>
-                <select name="bankName" class="form-select border-0 bg-light py-3 rounded-4" required>
+            <div class="wd-field">
+                <label class="wd-label">Destination Bank</label>
+                <select name="bankName" class="wd-select" required>
                     <option value="" disabled selected>Select bank…</option>
                     @foreach (var bank in new[] { "Access Bank", "GTBank", "Zenith Bank", "OPay", "Kuda Bank", "PalmPay", "UBA", "First Bank", "Wema Bank" })
                     {
@@ -28,29 +49,23 @@
                     }
                 </select>
             </div>
-            <div class="mb-3">
-                <label class="small fw-bold text-muted mb-1">Account Number</label>
-                <input type="number" name="accountNumber" class="form-control border-0 bg-light py-3 rounded-4"
-                       placeholder="10-digit account number" maxlength="10" required />
+            <div class="wd-field">
+                <label class="wd-label">Account Number</label>
+                <input type="number" name="accountNumber" class="wd-input" placeholder="10-digit account number" maxlength="10" required />
             </div>
-            <div class="mb-4">
-                <label class="small fw-bold text-muted mb-1">Amount (₦)</label>
-                <div class="input-group">
-                    <span class="input-group-text border-0 bg-light fw-bold" style="color:#FFB800;">₦</span>
-                    <input type="number" name="amount" class="form-control border-0 bg-light py-3 fw-bold rounded-end-4"
-                           placeholder="Min: ₦500" min="500" max="@balance" required />
+            <div class="wd-field">
+                <label class="wd-label">Amount (₦)</label>
+                <div class="wd-amt-wrap">
+                    <span class="naira">₦</span>
+                    <input type="number" name="amount" class="wd-input" placeholder="Min: ₦500" min="500" max="@balance" required />
                 </div>
             </div>
-            <button type="submit" class="btn w-100 rounded-pill py-3 fw-bold text-white shadow"
-                    style="background:linear-gradient(135deg,#1A73E8,#00B4DB);">
-                <i class="bi bi-shield-lock-fill me-2"></i>Submit Withdrawal Request
-            </button>
+            <button type="submit" class="submit-btn"><i class="bi bi-shield-lock-fill me-2"></i>Submit Withdrawal Request</button>
         </form>
     </div>
 
-    <div class="mt-3 p-3 rounded-4 d-flex align-items-start"
-         style="background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);">
-        <i class="bi bi-info-circle-fill me-2 mt-1" style="color:#FFB800;"></i>
+    <div class="wd-notice">
+        <i class="bi bi-info-circle-fill"></i>
         <small>All withdrawal requests require <strong>admin approval</strong>. Funds are released once approved.</small>
     </div>
 </div>
