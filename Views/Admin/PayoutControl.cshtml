@@ -2,133 +2,112 @@
 @{
     Layout = "_Layout"; ViewData["Title"] = "Payout Control";
 }
+<style>
+.px-page{padding:28px 32px}
+.section-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);overflow:hidden;margin-bottom:24px}
+.section-head{padding:18px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:10px}
+.pc-row{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--glass-border);gap:14px;flex-wrap:wrap}
+.pc-row:last-child{border-bottom:none}
+.pc-amt{font-weight:800;color:#EF4444;font-size:.92rem}
+.pc-id{font-size:.7rem;background:var(--input-bg);padding:3px 8px;border-radius:8px;color:var(--muted)}
+.pc-btn{border:none;border-radius:99px;padding:9px 18px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.pc-btn:active{transform:scale(.94)}
+.pc-btn:disabled{cursor:not-allowed;opacity:.7}
+.ajo-badge{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block;margin-top:4px}
+.empty-state{padding:50px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+@@media(max-width:768px){.px-page{padding:16px}.pc-row{flex-direction:column;align-items:flex-start}}
+</style>
 
-<div class="container-fluid p-4">
-    <div class="mb-4">
-        <h4 class="fw-bold mb-1">Disbursement Control</h4>
-        <p class="text-muted small">Approve withdrawals and process Ajo payouts.</p>
+<div class="px-page">
+    <div style="margin-bottom:24px">
+        <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)">Disbursement Control</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Approve withdrawals and process Ajo payouts.</p>
     </div>
 
     @* ── WITHDRAWAL REQUESTS ── *@
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5 bg-white">
-        <div class="card-header bg-white py-3 border-0">
-            <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-bank me-2"></i>Withdrawal Requests</h6>
+    <div class="section-card">
+        <div class="section-head">
+            <i class="bi bi-bank" style="color:var(--blue)"></i>
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)">Withdrawal Requests</span>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="bg-light small text-muted text-uppercase">
-                    <tr>
-                        <th class="ps-4">Member</th>
-                        <th>Amount</th>
-                        <th>TX&nbsp;ID</th>
-                        <th>Description</th>
-                        <th class="text-end pe-4">Decision</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.PendingTransactions.Any())
-                    {
-                        @foreach (var tx in Model.PendingTransactions)
-                        {
-                            <tr>
-                                <td class="ps-4">
-                                    <div class="fw-bold">@tx.UserEmail.Split('@')[0]</div>
-                                    <small class="text-muted">@tx.Date.ToString("dd MMM, HH:mm")</small>
-                                </td>
-                                <td class="fw-bold text-danger">₦@tx.Amount.ToString("N2")</td>
-                                <td><code class="small bg-light px-2 py-1 rounded">TX-@tx.Id</code></td>
-                                <td class="small text-muted">@tx.Description</td>
-                                <td class="text-end pe-4">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <form asp-action="ApproveTransaction" method="post">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="transactionId" value="@tx.Id" />
-                                            <button type="submit" class="btn btn-success btn-sm px-3 fw-bold rounded-pill">Pay</button>
-                                        </form>
-                                        <form asp-action="DeclineTransaction" method="post">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="transactionId" value="@tx.Id" />
-                                            <button type="submit" class="btn btn-outline-danger btn-sm px-3 fw-bold rounded-pill">Block</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr><td colspan="5" class="text-center py-5 text-muted small">No pending withdrawals.</td></tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+        @if (Model.PendingTransactions.Any())
+        {
+            @foreach (var tx in Model.PendingTransactions)
+            {
+                <div class="pc-row">
+                    <div>
+                        <div style="font-weight:600;font-size:.88rem;color:var(--text)">@tx.UserEmail.Split('@')[0]</div>
+                        <div style="font-size:.75rem;color:var(--muted);margin-top:2px">@tx.Date.ToString("dd MMM, HH:mm") &middot; <span class="pc-id">TX-@tx.Id</span></div>
+                        <div style="font-size:.78rem;color:var(--muted);margin-top:2px">@tx.Description</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                        <span class="pc-amt">&#8358;@tx.Amount.ToString("N2")</span>
+                        <form asp-action="ApproveTransaction" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="transactionId" value="@tx.Id" />
+                            <button type="submit" class="pc-btn" style="background:#10B981;color:#fff">Pay</button>
+                        </form>
+                        <form asp-action="DeclineTransaction" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="transactionId" value="@tx.Id" />
+                            <button type="submit" class="pc-btn" style="background:rgba(239,68,68,.15);color:#EF4444">Block</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">No pending withdrawals.</div>
+        }
     </div>
 
     @* ── AJO PAYOUT QUEUE ── *@
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
-        <div class="card-header bg-white py-3 border-0">
-            <h6 class="fw-bold mb-0 text-success"><i class="bi bi-calendar-check me-2"></i>Ajo Payout Queue</h6>
+    <div class="section-card">
+        <div class="section-head">
+            <i class="bi bi-calendar-check" style="color:#10B981"></i>
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)">Ajo Payout Queue</span>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="bg-light small text-muted text-uppercase">
-                    <tr>
-                        <th class="ps-4">Group</th>
-                        <th>Category</th>
-                        <th>Active Slot</th>
-                        <th class="text-end pe-4">Disbursement</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.AllThriftGroups.Any())
-                    {
-                        @foreach (var group in Model.AllThriftGroups)
-                        {
-                            var monthOrder = Math.Max(1,
-                                ((DateTime.Now.Year - group.StartDate.Year) * 12) +
-                                DateTime.Now.Month - group.StartDate.Month + 1);
-                            var target = group.MemberPlans?.FirstOrDefault(m => m.PayoutOrder == monthOrder);
+        @if (Model.AllThriftGroups.Any())
+        {
+            @foreach (var group in Model.AllThriftGroups)
+            {
+                var monthOrder = Math.Max(1,
+                    ((DateTime.Now.Year - group.StartDate.Year) * 12) +
+                    DateTime.Now.Month - group.StartDate.Month + 1);
+                var target = group.MemberPlans?.FirstOrDefault(m => m.PayoutOrder == monthOrder);
 
-                            <tr>
-                                <td class="ps-4">
-                                    <div class="fw-bold">@group.GroupName</div>
-                                    <small class="text-muted">@(group.MemberPlans?.Count ?? 0) members</small>
-                                </td>
-                                <td>
-                                    <span class="badge rounded-pill px-3"
-                                          style="background:rgba(255,184,0,0.15);color:#b8860b;">
-                                        ₦@group.CategoryAmount.ToString("N0")
-                                    </span>
-                                </td>
-                                <td class="fw-bold text-primary">Slot @monthOrder</td>
-                                <td class="text-end pe-4">
-                                    @if (target != null)
-                                    {
-                                        <form asp-action="ProcessMonthlyPayout" method="post" class="d-inline">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="thriftGroupId" value="@group.Id" />
-                                            <input type="hidden" name="memberPlanId" value="@target.Id" />
-                                            <button type="submit"
-                                                    class="btn btn-sm rounded-pill px-3 fw-bold @(target.HasCollected ? "btn-secondary" : "btn-dark")"
-                                                @(target.HasCollected ? "disabled" : "")>
-                                                @(target.HasCollected ? "Paid ✓" : $"Release ₦{(group.CategoryAmount * (group.MemberPlans?.Count ?? 0)):N0}")
-                                            </button>
-                                        </form>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted small">No member in slot @monthOrder</span>
-                                    }
-                                </td>
-                            </tr>
+                <div class="pc-row">
+                    <div>
+                        <div style="font-weight:600;font-size:.88rem;color:var(--text)">@group.GroupName</div>
+                        <div style="font-size:.75rem;color:var(--muted);margin-top:2px">@(group.MemberPlans?.Count ?? 0) members &middot; Slot @monthOrder</div>
+                        <span class="ajo-badge" style="background:rgba(245,158,11,.15);color:#F59E0B">&#8358;@group.CategoryAmount.ToString("N0")</span>
+                    </div>
+                    <div>
+                        @if (target != null)
+                        {
+                            <form asp-action="ProcessMonthlyPayout" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="thriftGroupId" value="@group.Id" />
+                                <input type="hidden" name="memberPlanId" value="@target.Id" />
+                                <button type="submit" class="pc-btn"
+                                        style="background:@(target.HasCollected ? "var(--input-bg)" : "var(--blue)");color:@(target.HasCollected ? "var(--muted)" : "#fff")"
+                                    @(target.HasCollected ? "disabled" : "")>
+                                    @(target.HasCollected ? "Paid ✓" : $"Release ₦{(group.CategoryAmount * (group.MemberPlans?.Count ?? 0)):N0}")
+                                </button>
+                            </form>
                         }
-                    }
-                    else
-                    {
-                        <tr><td colspan="4" class="text-center py-5 text-muted small">No active Ajo groups.</td></tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                        else
+                        {
+                            <span style="color:var(--muted);font-size:.78rem">No member in slot @monthOrder</span>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">No active Ajo groups.</div>
+        }
     </div>
 </div>
