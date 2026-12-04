@@ -1,38 +1,50 @@
 ﻿@{
     Layout = "_Layout"; ViewData["Title"] = "Rewards Hub"; decimal cashback = ViewBag.Cashback ?? 0.00m;
 }
+<style>
+.rw-wrap{padding:0 16px 90px}
+.rw-back{display:flex;align-items:center;gap:12px;padding:20px 0 16px}
+.rw-back a{color:var(--text);font-size:1.3rem;text-decoration:none;display:flex}
+.rw-back h5{margin:0;font-weight:800;color:var(--text);font-size:1.05rem}
+.rw-hero{border-radius:24px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:32px 24px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.rw-hero::before{content:'';position:absolute;top:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 70%)}
+.rw-eyebrow{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;opacity:.8;position:relative;z-index:1;display:block}
+.rw-amount{font-size:2.4rem;font-weight:900;margin:12px 0;position:relative;z-index:1}
+.rw-claim{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#1A1200;border:none;border-radius:99px;padding:12px 32px;font-weight:800;font-size:.85rem;cursor:pointer;box-shadow:0 10px 24px rgba(245,158,11,.4);position:relative;z-index:1;transition:.2s}
+.rw-claim:active{transform:scale(.95)}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.rw-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:18px;padding:20px;text-align:center;transition:.2s}
+.rw-card:hover{transform:translateY(-3px);box-shadow:var(--glass-shadow)}
+.rw-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.rw-card h6{font-weight:700;color:var(--text);margin:0 0 4px;font-size:.88rem}
+.rw-card p{font-size:.76rem;color:var(--muted);margin:0}
+</style>
 
-<div class="container py-4" style="padding-bottom:90px!important;">
-    <div class="d-flex align-items-center mb-4">
-        <a href="/Home/Index" class="text-dark me-3 fs-4 text-decoration-none"><i class="bi bi-arrow-left"></i></a>
-        <h5 class="fw-bold mb-0">Rewards Hub</h5>
+<div class="rw-wrap">
+    <div class="rw-back">
+        <a href="/Home/Index"><i class="bi bi-arrow-left"></i></a>
+        <h5>Rewards Hub</h5>
     </div>
 
-    <div class="card border-0 shadow rounded-5 text-white p-4 text-center mb-4"
-         style="background:linear-gradient(135deg,#1A73E8,#00B4DB);">
-        <small class="text-uppercase fw-bold opacity-75" style="letter-spacing:2px;">Total Cashback Earned</small>
-        <h1 class="display-4 fw-bold my-3">₦@cashback.ToString("N2")</h1>
-        <button class="btn fw-bold rounded-pill px-5 py-2"
-                style="background:#FFB800;color:#0D2149;" onclick="claimRewards()">
-            Claim to Wallet
-        </button>
+    <div class="rw-hero">
+        <span class="rw-eyebrow">Total Cashback Earned</span>
+        <div class="rw-amount">₦@cashback.ToString("N2")</div>
+        <button class="rw-claim" onclick="claimRewards()">Claim to Wallet</button>
     </div>
 
-    <div class="row g-3">
+    <div class="rw-grid">
         @foreach (var item in new[] {
-            new { Icon="bi-piggy-bank",    Color="#e3f0fd", IColor="#1A73E8", Title="Save Daily",   Desc="Earn 1% cashback on every daily thrift contribution." },
-            new { Icon="bi-phone-vibrate", Color="#e8f5e9", IColor="#2e7d32", Title="Pay Bills",    Desc="Get ₦50 instant reward when you buy airtime or data." },
-            new { Icon="bi-people",        Color="#f3e5f5", IColor="#7b1fa2", Title="Refer & Earn", Desc="Earn ₦500 for every friend who joins and saves." }
+            new { Icon="bi-piggy-bank",    Color="rgba(59,130,246,.15)",  IColor="#3B82F6", Title="Save Daily",   Desc="Earn 1% cashback on every daily thrift contribution." },
+            new { Icon="bi-phone-vibrate", Color="rgba(16,185,129,.15)",  IColor="#10B981", Title="Pay Bills",    Desc="Get ₦50 instant reward when you buy airtime or data." },
+            new { Icon="bi-people",        Color="rgba(236,72,153,.15)",  IColor="#EC4899", Title="Refer & Earn", Desc="Earn ₦500 for every friend who joins and saves." }
         })
         {
-            <div class="col-12 col-md-4">
-                <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
-                    <div class="icon-box mx-auto mb-2" style="background:@item.Color;width:55px;height:55px;">
-                        <i class="bi @item.Icon" style="color:@item.IColor;font-size:1.3rem;"></i>
-                    </div>
-                    <h6 class="fw-bold mt-2">@item.Title</h6>
-                    <p class="small text-muted mb-0">@item.Desc</p>
+            <div class="rw-card">
+                <div class="rw-icon" style="background:@item.Color">
+                    <i class="bi @item.Icon" style="color:@item.IColor;font-size:1.3rem"></i>
                 </div>
+                <h6>@item.Title</h6>
+                <p>@item.Desc</p>
             </div>
         }
     </div>
