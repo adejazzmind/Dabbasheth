@@ -2,102 +2,97 @@
 @{
     Layout = "_Layout"; ViewData["Title"] = "Risk Control";
 }
+<style>
+.rc-page{padding:28px 32px}
+.section-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);overflow:hidden;margin-bottom:24px}
+.section-head{padding:18px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:10px}
+.rc-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--glass-border);gap:14px;flex-wrap:wrap}
+.rc-row:last-child{border-bottom:none}
+.rc-row:hover{background:var(--hover-bg)}
+.rc-id{font-size:.7rem;background:var(--input-bg);padding:3px 8px;border-radius:8px;color:var(--muted)}
+.rc-amt{font-weight:800;color:#EF4444;font-size:.92rem}
+.rc-badge{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block}
+.rc-btn{border:none;border-radius:99px;padding:9px 18px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.rc-btn:active{transform:scale(.94)}
+.rc-av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
+.empty-state{padding:50px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+@@media(max-width:768px){.rc-page{padding:16px}.rc-row{flex-direction:column;align-items:flex-start}}
+</style>
 
-<div class="container-fluid p-4">
-    <div class="mb-4">
-        <h4 class="fw-bold mb-1 text-danger"><i class="bi bi-shield-exclamation me-2"></i>Risk Control Center</h4>
-        <p class="text-muted small">Monitor suspicious activity and protect system liquidity.</p>
+<div class="rc-page">
+    <div style="margin-bottom:24px">
+        <h4 style="font-weight:800;margin:0 0 4px;color:#EF4444"><i class="bi bi-shield-exclamation me-2"></i>Risk Control Center</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Monitor suspicious activity and protect system liquidity.</p>
     </div>
 
     @* ── HIGH VALUE ALERTS ── *@
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
-        <div class="card-header bg-white py-3 border-0">
-            <h6 class="fw-bold mb-0"><i class="bi bi-eye-fill me-2 text-warning"></i>High-Value Alerts (&gt;₦500k)</h6>
+    <div class="section-card">
+        <div class="section-head">
+            <i class="bi bi-eye-fill" style="color:#F59E0B"></i>
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)">High-Value Alerts (&gt;&#8358;500k)</span>
         </div>
-        <div class="table-responsive">
-            <table class="table align-middle mb-0">
-                <thead class="bg-light small text-muted text-uppercase">
-                    <tr>
-                        <th class="ps-4">TX ID</th>
-                        <th>User</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                        <th class="text-end pe-4">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @{
-                        var highValue = Model.PendingTransactions?.Where(t => t.Amount >= 500000).ToList();
-                    }
-                    @if (highValue != null && highValue.Any())
-                    {
-                        @foreach (var tx in highValue)
-                        {
-                            <tr>
-                                <td class="ps-4"><code class="small">TX-@tx.Id</code></td>
-                                <td class="small">@tx.UserEmail</td>
-                                <td class="fw-bold text-danger">₦@tx.Amount.ToString("N2")</td>
-                                <td><span class="badge bg-warning text-dark rounded-pill">@tx.Status</span></td>
-                                <td class="text-end pe-4">
-                                    <form asp-action="FlagTransaction" method="post">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="transactionId" value="@tx.Id" />
-                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">Flag</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr><td colspan="5" class="text-center py-5 text-muted small">No high-value risks detected.</td></tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+        @{
+            var highValue = Model.PendingTransactions?.Where(t => t.Amount >= 500000).ToList();
+        }
+        @if (highValue != null && highValue.Any())
+        {
+            @foreach (var tx in highValue)
+            {
+                <div class="rc-row">
+                    <div>
+                        <span class="rc-id">TX-@tx.Id</span>
+                        <div style="font-size:.85rem;color:var(--text);margin-top:4px">@tx.UserEmail</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                        <span class="rc-amt">&#8358;@tx.Amount.ToString("N2")</span>
+                        <span class="rc-badge" style="background:rgba(245,158,11,.15);color:#F59E0B">@tx.Status</span>
+                        <form asp-action="FlagTransaction" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="transactionId" value="@tx.Id" />
+                            <button type="submit" class="rc-btn" style="background:rgba(239,68,68,.15);color:#EF4444">Flag</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">No high-value risks detected.</div>
+        }
     </div>
 
     @* ── ACCOUNT FREEZE PANEL ── *@
-    <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
-        <h6 class="fw-bold mb-3"><i class="bi bi-snow2 me-2 text-info"></i>Account Lockdown Control</h6>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="bg-light small text-muted text-uppercase">
-                    <tr>
-                        <th class="ps-4">Member</th>
-                        <th>Status</th>
-                        <th class="text-end pe-4">Control</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.AllUsers != null)
-                    {
-                        @foreach (var user in Model.AllUsers.Where(u => u.Role == "Customer"))
-                        {
-                            <tr>
-                                <td class="ps-4">
-                                    <div class="fw-bold">@user.FullName</div>
-                                    <small class="text-muted">@user.Email</small>
-                                </td>
-                                <td>
-                                    <span class="badge rounded-pill px-2 @(user.Status == "Active" ? "bg-success" : "bg-danger")">
-                                        @user.Status
-                                    </span>
-                                </td>
-                                <td class="text-end pe-4">
-                                    <form asp-action="ToggleUserStatus" asp-route-id="@user.Id" method="post">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit"
-                                                class="btn btn-sm rounded-pill px-3 fw-bold @(user.Status == "Active" ? "btn-danger" : "btn-success")">
-                                            @(user.Status == "Active" ? "Freeze" : "Restore")
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
-                    }
-                </tbody>
-            </table>
+    <div class="section-card">
+        <div class="section-head">
+            <i class="bi bi-snow2" style="color:var(--blue)"></i>
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)">Account Lockdown Control</span>
         </div>
+        @if (Model.AllUsers != null)
+        {
+            @foreach (var user in Model.AllUsers.Where(u => u.Role == "Customer"))
+            {
+                <div class="rc-row">
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div class="rc-av">@(user.FullName?.Length > 0 ? user.FullName[0].ToString().ToUpper() : "U")</div>
+                        <div>
+                            <div style="font-weight:600;font-size:.88rem;color:var(--text)">@user.FullName</div>
+                            <div style="font-size:.75rem;color:var(--muted)">@user.Email</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                        <span class="rc-badge" style="background:@(user.Status == "Active" ? "rgba(16,185,129,.15)" : "rgba(239,68,68,.15)");color:@(user.Status == "Active" ? "#10B981" : "#EF4444")">
+                            @user.Status
+                        </span>
+                        <form asp-action="ToggleUserStatus" asp-route-id="@user.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="rc-btn"
+                                    style="background:@(user.Status == "Active" ? "rgba(239,68,68,.15)" : "rgba(16,185,129,.15)");color:@(user.Status == "Active" ? "#EF4444" : "#10B981")">
+                                @(user.Status == "Active" ? "Freeze" : "Restore")
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
     </div>
 </div>
