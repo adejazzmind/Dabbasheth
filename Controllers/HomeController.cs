@@ -1,4 +1,4 @@
-using Dabbasheth.Data;
+﻿using Dabbasheth.Data;
 using Dabbasheth.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -144,6 +144,18 @@ namespace Dabbasheth.Controllers
                 TempData["Error"] = "Invalid details.";
                 return RedirectToAction("Thrift");
             }
+            var recentDuplicate = await _context.ThriftPlans.AnyAsync(p =>
+                p.UserEmail.ToLower() == email.ToLower() &&
+                p.Title == title.Trim() &&
+                p.TargetAmount == targetAmount &&
+                p.StartDate > DateTime.UtcNow.AddSeconds(-10));
+
+            if (recentDuplicate)
+            {
+                TempData["Error"] = "This plan was already submitted.";
+                return RedirectToAction("Thrift");
+            }
+
             _context.ThriftPlans.Add(new ThriftPlan
             {
                 Title = title.Trim(),
