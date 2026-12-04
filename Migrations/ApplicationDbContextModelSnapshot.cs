@@ -229,6 +229,10 @@ namespace Dabbasheth.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("totalmembers");
 
+                    b.Property<int?>("TotalSlots")
+                        .HasColumnType("integer")
+                        .HasColumnName("totalslots");
+
                     b.HasKey("Id")
                         .HasName("pk_thriftgroups");
 
