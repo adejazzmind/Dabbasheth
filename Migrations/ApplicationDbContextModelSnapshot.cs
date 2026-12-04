@@ -212,6 +212,11 @@ namespace Dabbasheth.Migrations
                         .HasColumnType("text")
                         .HasColumnName("groupname");
 
+                    b.Property<string>("GroupType")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("grouptype");
+
                     b.Property<decimal>("MonthlyContribution")
                         .HasColumnType("numeric")
                         .HasColumnName("monthlycontribution");
