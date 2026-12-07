@@ -2,44 +2,60 @@
 @{
     Layout = "_Layout"; ViewData["Title"] = "Platform Settings";
 }
+<style>
+.st-page{padding:28px 32px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.st-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:22px;transition:.2s}
+.st-card:hover{transform:translateY(-2px);box-shadow:var(--glass-shadow)}
+.st-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.st-icon{width:46px;height:46px;border-radius:14px;background:rgba(245,158,11,.15);display:flex;align-items:center;justify-content:center;color:#F59E0B;font-size:1.2rem}
+.st-live{font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,.15);color:#10B981}
+.st-key{font-weight:800;font-size:.95rem;color:var(--text);margin:0 0 4px}
+.st-desc{font-size:.78rem;color:var(--muted);margin:0 0 16px}
+.st-form{display:flex;gap:8px}
+.st-field{display:flex;flex:1;align-items:center;background:var(--input-bg);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:.2s;min-width:0}
+.st-field:focus-within{border-color:var(--blue)}
+.st-field span{padding:0 12px;font-weight:700;color:var(--muted)}
+.st-field input{flex:1;border:none;background:transparent;color:var(--text);font-weight:700;font-size:.9rem;padding:11px 12px 11px 0;outline:none;min-width:0;font-family:'Inter',sans-serif}
+.st-save{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:14px;padding:0 20px;font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.st-save:active{transform:scale(.95)}
+.st-empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
+.st-empty i{font-size:3rem;opacity:.3;display:block;margin-bottom:12px}
+@@media(max-width:768px){.st-page{padding:16px}.st-grid{grid-template-columns:1fr}}
+</style>
 
-<div class="container-fluid p-4">
-    <div class="mb-4">
-        <h4 class="fw-bold mb-1"><i class="bi bi-gear-wide-connected me-2"></i>Revenue Settings</h4>
-        <p class="text-muted small">Configure platform fees and service charges.</p>
+<div class="st-page">
+    <div style="margin-bottom:24px">
+        <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)"><i class="bi bi-gear-wide-connected me-2" style="color:var(--blue)"></i>Revenue Settings</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Configure platform fees and service charges.</p>
     </div>
 
-    <div class="row g-3">
+    <div class="st-grid">
         @foreach (var fee in Model)
         {
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="icon-box" style="background:#fff3e0;width:45px;height:45px;">
-                            <i class="bi bi-cash-coin" style="color:#e65100;font-size:1.2rem;"></i>
-                        </div>
-                        <span class="badge bg-success rounded-pill px-2">Live</span>
-                    </div>
-                    <h6 class="fw-bold mb-1">@fee.SettingKey</h6>
-                    <p class="text-muted small mb-3">@fee.Description</p>
-                    <form asp-action="UpdateFee" method="post" class="d-flex gap-2">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="key" value="@fee.SettingKey" />
-                        <div class="input-group input-group-sm">
-                            <span class="input-group-text bg-light border-0 fw-bold">₦</span>
-                            <input type="number" name="value" class="form-control bg-light border-0 fw-bold"
-                                   value="@fee.SettingValue" step="0.01" />
-                        </div>
-                        <button type="submit" class="btn btn-dark btn-sm rounded-3 px-3 fw-bold">Save</button>
-                    </form>
+            <div class="st-card">
+                <div class="st-top">
+                    <div class="st-icon"><i class="bi bi-cash-coin"></i></div>
+                    <span class="st-live">Live</span>
                 </div>
+                <h6 class="st-key">@fee.SettingKey</h6>
+                <p class="st-desc">@fee.Description</p>
+                <form asp-action="UpdateFee" method="post" class="st-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="key" value="@fee.SettingKey" />
+                    <div class="st-field">
+                        <span>&#8358;</span>
+                        <input type="number" name="value" value="@fee.SettingValue" step="0.01" />
+                    </div>
+                    <button type="submit" class="st-save">Save</button>
+                </form>
             </div>
         }
 
         @if (!Model.Any())
         {
-            <div class="col-12 text-center py-5 text-muted">
-                <i class="bi bi-sliders display-1 opacity-25 d-block mb-3"></i>
+            <div class="st-empty">
+                <i class="bi bi-sliders"></i>
                 No settings configured yet.
             </div>
         }
