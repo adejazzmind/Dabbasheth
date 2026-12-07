@@ -74,7 +74,7 @@
         <div class="am-stat">
             <div class="am-stat-label">Total Pool</div>
             <div class="am-stat-val" style="color:var(--blue)">
-                &#8358;@((Model.AllThriftGroups?.Sum(g => g.CategoryAmount * (g.MemberPlans?.Count ?? 0)) ?? 0).ToString("N0"))
+                &#8358;@((Model.AllThriftGroups?.Sum(g => g.GroupType == "Ajo" ? g.CategoryAmount * (g.MemberPlans?.Count ?? 0) : g.GroupType == "Savings" ? (g.MemberPlans?.Sum(p => p.CurrentSavings) ?? 0m) : 0m) ?? 0m).ToString("N0"))
             </div>
         </div>
     </div>
@@ -90,7 +90,7 @@
                 var typeLabel = group.GroupType switch { "Savings" => "Savings", "SlotShare" => "Slot Share", _ => "Ajo (Rotational)" };
                 var filled    = group.MemberPlans?.Count ?? 0;
                 var totalSlots = group.TotalSlots ?? filled;
-                var pct       = totalSlots > 0 ? Math.Min(100, (int)Math.Round(100.0 * filled / totalSlots)) : 0;
+                var pct       = totalSlots > 0 ? Math.Min(100, (int)Math.Round(100.0 * filled / totalSlots)) : 0; var poolValue = group.GroupType == "Savings" ? (group.MemberPlans?.Sum(p => p.CurrentSavings) ?? 0m) : group.GroupType == "SlotShare" ? group.CategoryAmount : group.CategoryAmount * filled;
 
                 <div class="am-card">
                     <div class="am-card-top">
@@ -99,8 +99,8 @@
                             <span class="am-type-badge" style="background:@typeBg;color:@typeColor">@typeLabel</span>
                         </div>
                         <div class="text-end">
-                            <p class="am-pool">&#8358;@((group.CategoryAmount * filled).ToString("N0"))</p>
-                            <div class="am-pool-label">Total Pool</div>
+                            <p class="am-pool">&#8358;@poolValue.ToString("N0")</p>
+                            <div class="am-pool-label">@(group.GroupType == "SlotShare" ? "Target Value" : group.GroupType == "Savings" ? "Total Saved" : "Total Pool")</div>
                         </div>
                     </div>
 

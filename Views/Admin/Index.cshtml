@@ -2,7 +2,7 @@
 @{ Layout = "_Layout"; ViewData["Title"] = "Executive Dashboard"; }
 <style>
 .px-page{padding:28px 32px}
-.stat-hero{background:linear-gradient(135deg,var(--blue) 0%,#2563EB 50%,var(--blue2) 100%);border-radius:24px;padding:36px;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 54px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.stat-hero{background:linear-gradient(135deg,var(--blue) 0%,#0F6E8C 50%,var(--blue2) 100%);border-radius:24px;padding:36px;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 54px rgba(18,61,120,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .stat-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25) 0%,transparent 70%)}
 .stat-hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35) 0%,transparent 70%)}
 .balance-amount{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1px;position:relative;z-index:1}
@@ -48,9 +48,9 @@
                 </div>
                 @* Decorative SVG graph *@
                 <svg style="position:absolute;bottom:20px;right:24px;width:140px;opacity:.3" viewBox="0 0 140 50">
-                    <polyline points="0,45 20,30 40,38 60,15 80,20 110,8 140,2" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+                    <polyline points="0,45 20,30 40,38 60,15 80,20 110,8 140,2" fill="none" stroke="#B8F5DA" stroke-width="2.5" stroke-linecap="round"/>
                     <polyline points="0,45 20,30 40,38 60,15 80,20 110,8 140,2" fill="url(#g)" stroke="none"/>
-                    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5E9" stop-opacity=".3"/><stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/></linearGradient></defs>
+                    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8F5DA" stop-opacity=".3"/><stop offset="100%" stop-color="#B8F5DA" stop-opacity="0"/></linearGradient></defs>
                 </svg>
             </div>
         </div>
@@ -58,7 +58,7 @@
             <div class="row g-3 h-100">
                 <div class="col-6">
                     <div class="kpi-card h-100">
-                        <div class="kpi-icon" style="background:rgba(59,130,246,.15)"><i class="bi bi-people-fill" style="color:#3B82F6"></i></div>
+                        <div class="kpi-icon" style="background:color-mix(in srgb,var(--blue) 16%,transparent)"><i class="bi bi-people-fill" style="color:var(--blue)"></i></div>
                         <div class="kpi-num">@Model.TotalUsers</div>
                         <div class="kpi-label">Members</div>
                         <div style="font-size:.72rem;color:#10B981;font-weight:600;margin-top:6px">+@Model.NewUsersCount today</div>
@@ -74,14 +74,14 @@
                 </div>
                 <div class="col-6">
                     <div class="kpi-card h-100">
-                        <div class="kpi-icon" style="background:rgba(16,185,129,.15)"><i class="bi bi-headset" style="color:#10B981"></i></div>
+                        <div class="kpi-icon" style="background:color-mix(in srgb,var(--blue2) 16%,transparent)"><i class="bi bi-headset" style="color:var(--blue2)"></i></div>
                         <div class="kpi-num">@Model.PendingSupportCount</div>
                         <div class="kpi-label">Open Tickets</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="kpi-card h-100">
-                        <div class="kpi-icon" style="background:rgba(245,158,11,.15)"><i class="bi bi-diagram-3-fill" style="color:#F59E0B"></i></div>
+                        <div class="kpi-icon" style="background:color-mix(in srgb,var(--blue) 16%,transparent)"><i class="bi bi-diagram-3-fill" style="color:var(--blue)"></i></div>
                         <div class="kpi-num">@Model.AllThriftGroups.Count</div>
                         <div class="kpi-label">Ajo Cycles</div>
                     </div>
@@ -95,10 +95,10 @@
         <div class="section-header"><h6>Operational Controls</h6></div>
         <div class="op-grid">
             @foreach(var op in new[]{
-                new{Icon="bi-people-fill",      Label="Customers",  Url="/Admin/UserManagement", Bg="rgba(59,130,246,.15)",  Color="#3B82F6"},
-                new{Icon="bi-wallet2",          Label="Payouts",    Url="/Admin/PayoutControl",  Bg="rgba(16,185,129,.15)",  Color="#10B981"},
-                new{Icon="bi-cash-coin",        Label="Wallets",    Url="/Admin/WalletControl",  Bg="rgba(245,158,11,.15)",  Color="#F59E0B"},
-                new{Icon="bi-diagram-3-fill",   Label="Ajo Engine", Url="/Admin/AjoManagement",  Bg="rgba(139,92,246,.15)",  Color="#8B5CF6"},
+                new{Icon="bi-people-fill",      Label="Customers",  Url="/Admin/UserManagement", Bg="color-mix(in srgb,var(--blue) 16%,transparent)",  Color="var(--blue)"},
+                new{Icon="bi-wallet2",          Label="Payouts",    Url="/Admin/PayoutControl",  Bg="color-mix(in srgb,var(--blue2) 16%,transparent)",  Color="var(--blue2)"},
+                new{Icon="bi-cash-coin",        Label="Wallets",    Url="/Admin/WalletControl",  Bg="color-mix(in srgb,var(--blue) 16%,transparent)",  Color="var(--blue)"},
+                new{Icon="bi-diagram-3-fill",   Label="Ajo Engine", Url="/Admin/AjoManagement",  Bg="color-mix(in srgb,var(--blue2) 16%,transparent)",  Color="var(--blue2)"},
                 new{Icon="bi-shield-exclamation",Label="Risk",      Url="/Admin/RiskControl",    Bg="rgba(239,68,68,.15)",   Color="#EF4444"},
                 new{Icon="bi-gear-fill",        Label="Settings",   Url="/Admin/Settings",       Bg="rgba(100,116,139,.18)", Color="#64748B"}
             }){
@@ -154,15 +154,15 @@
                     @foreach(var g in Model.AllThriftGroups.Take(3)){
                         <div class="ajo-row">
                             <div style="display:flex;align-items:center;gap:12px">
-                                <div class="row-icon" style="background:rgba(139,92,246,.15)">
-                                    <i class="bi bi-diagram-3-fill" style="color:#8B5CF6;font-size:.9rem"></i>
+                                <div class="row-icon" style="background:color-mix(in srgb,var(--blue) 16%,transparent)">
+                                    <i class="bi bi-diagram-3-fill" style="color:var(--blue);font-size:.9rem"></i>
                                 </div>
                                 <div>
                                     <div class="row-title">@g.GroupName</div>
                                     <div class="row-sub">@(g.MemberPlans?.Count??0) members · @g.Status</div>
                                 </div>
                             </div>
-                            <span class="badge-pill" style="background:rgba(139,92,246,.15);color:#8B5CF6">₦@g.CategoryAmount.ToString("N0")</span>
+                            <span class="badge-pill" style="background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)">₦@((g.GroupType == "Savings" ? (g.MemberPlans?.Sum(p => p.CurrentSavings) ?? 0m) : g.CategoryAmount).ToString("N0"))</span>
                         </div>
                     }
                 } else {

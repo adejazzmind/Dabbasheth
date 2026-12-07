@@ -361,7 +361,7 @@ namespace Dabbasheth.Controllers
                     return RedirectToAction(nameof(AjoManagement));
                 }
 
-                decimal payout = plan.ThriftGroup!.CategoryAmount * (plan.ThriftGroup.MemberPlans?.Count ?? 0);
+                if (plan.ThriftGroup!.GroupType != "Ajo" || plan.ThriftGroupId != thriftGroupId) { TempData["Error"] = "Payouts are only available for Ajo groups."; return RedirectToAction(nameof(AjoManagement)); } decimal payout = plan.ThriftGroup!.CategoryAmount * (plan.ThriftGroup.MemberPlans?.Count ?? 0);
                 plan.HasCollected = true;
                 plan.PayoutDate = DateTime.UtcNow;
 
