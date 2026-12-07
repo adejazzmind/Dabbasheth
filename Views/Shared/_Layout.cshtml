@@ -11,7 +11,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/>
-    <meta name="theme-color" content="#F7F9FC"/>
+    <meta name="theme-color" content="#DCEBFA"/>
     <meta name="mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -30,25 +30,25 @@
     </script>
     <style>
     :root[data-theme="light"] {
-        --surface2:#F7F9FC; --surface:#FFFFFF; --text:#172B4D; --muted:#667085;
-        --border:#E4EAF1; --card-bg:#FFFFFF; --card-shadow:0 2px 12px rgba(0,0,0,.08);
-        --input-bg:#F1F5F9; --topbar-bg:#FFFFFF; --footer-bg:#FFFFFF;
+        --surface2:#DCEBFA; --surface:#FFFFFF; --text:#172B4D; --muted:#667085;
+        --border:#E4EAF1; --card-bg:linear-gradient(145deg,#FFFFFF,#EEF6FF 55%,#E9F8F0); --card-shadow:0 6px 20px rgba(18,61,120,.10);
+        --input-bg:#E3EEFB; --topbar-bg:#FFFFFF; --footer-bg:#DCEBFA;
         --bnav-bg:#FFFFFF; --bnav-border:#E4EAF1;
-        --sidebar-bg:#FFFFFF; --sidebar-text:#0F172A; --sidebar-muted:#64748B; --sidebar-border:#E4EAF1; --sidebar-hover:#F1F5F9; --glass-bg:#FFFFFF; --glass-border:#E4EAF1; --glass-shadow:0 8px 24px rgba(15,23,42,.08); --hover-bg:#F8FAFC; --bnav-bg-glass:rgba(255,255,255,.75); --topbar-glass:rgba(255,255,255,.85); --blue:#123D78; --blue2:#16A36A; --ambient1:rgba(22,163,106,.07); --ambient2:rgba(18,61,120,.05);
+        --sidebar-bg:linear-gradient(180deg,#123D78 0%,#0E3568 55%,#0B6B52 100%); --sidebar-text:#FFFFFF; --sidebar-muted:rgba(255,255,255,.74); --sidebar-border:rgba(255,255,255,.14); --sidebar-hover:rgba(255,255,255,.13); --glass-bg:linear-gradient(145deg,#FFFFFF,#EEF6FF 55%,#E9F8F0); --glass-border:#E4EAF1; --glass-shadow:0 10px 28px rgba(18,61,120,.16); --hover-bg:rgba(18,61,120,.06); --bnav-bg-glass:linear-gradient(135deg,rgba(226,240,255,.95),rgba(220,246,232,.95)); --topbar-glass:linear-gradient(90deg,rgba(208,227,252,.95),rgba(208,243,226,.95)); --bg-a:#D6E7FB; --bg-b:#D4F1E3; --blue:#123D78; --blue2:#16A36A; --ambient1:rgba(22,163,106,.20); --ambient2:rgba(18,61,120,.14);
     }
     :root[data-theme="dark"] {
         --surface2:#060B16; --surface:#0E1524; --text:#E8F0F6; --muted:#8A98AB;
         --border:rgba(255,255,255,.09); --card-bg:#0E1524; --card-shadow:0 2px 12px rgba(0,0,0,.4);
         --input-bg:rgba(255,255,255,.06); --topbar-bg:#0E1524; --footer-bg:#0E1524;
         --bnav-bg:#0E1524; --bnav-border:rgba(255,255,255,.09);
-        --sidebar-bg:#0A1020; --sidebar-text:#E8F0F6; --sidebar-muted:#8A98AB; --sidebar-border:rgba(255,255,255,.07); --sidebar-hover:rgba(255,255,255,.06); --glass-bg:rgba(255,255,255,.04); --glass-border:rgba(255,255,255,.08); --glass-shadow:0 10px 30px rgba(0,0,0,.4); --hover-bg:rgba(255,255,255,.03); --bnav-bg-glass:rgba(14,21,36,.78); --topbar-glass:rgba(10,16,32,.72); --blue:#4C8DDB; --blue2:#22C58B; --ambient1:rgba(22,163,106,.14); --ambient2:rgba(76,141,219,.16);
+        --sidebar-bg:#0A1020; --sidebar-text:#E8F0F6; --sidebar-muted:#8A98AB; --sidebar-border:rgba(255,255,255,.07); --sidebar-hover:rgba(255,255,255,.06); --glass-bg:rgba(255,255,255,.04); --glass-border:rgba(255,255,255,.08); --glass-shadow:0 10px 30px rgba(0,0,0,.4); --hover-bg:rgba(255,255,255,.03); --bnav-bg-glass:rgba(14,21,36,.78); --topbar-glass:rgba(10,16,32,.72); --blue:#4C8DDB; --blue2:#22C58B; --ambient1:rgba(22,163,106,.14); --ambient2:rgba(76,141,219,.16); --bg-a:#060B16; --bg-b:#07201D;
     }
     :root {
         --navy:#0A0F1E; --navy2:#111827; --blue:#3B82F6; --blue2:#00D09C;
         --gold:#F59E0B; --green:#22C55E; --red:#F87171; --sidebar-w:260px;
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{margin:0;padding:0;font-family:'Plus Jakarta Sans','Inter',sans-serif;background:var(--surface2);background-image:radial-gradient(900px 520px at 90% -8%,var(--ambient1),transparent 60%),radial-gradient(800px 520px at -8% 2%,var(--ambient2),transparent 58%);background-attachment:fixed;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+    html,body{margin:0;padding:0;font-family:'Plus Jakarta Sans','Inter',sans-serif;background:var(--surface2);background-image:radial-gradient(900px 520px at 90% -8%,var(--ambient1),transparent 60%),radial-gradient(800px 520px at -8% 2%,var(--ambient2),transparent 58%),linear-gradient(160deg,var(--bg-a),var(--bg-b));background-attachment:fixed;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
     ::-webkit-scrollbar{width:4px;height:4px}
     ::-webkit-scrollbar-track{background:transparent}
     ::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px}
@@ -68,7 +68,7 @@
     #sidebar nav{flex:1;padding:16px 12px;overflow-y:auto}
     .s-link{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--sidebar-muted);text-decoration:none;font-size:.875rem;font-weight:500;margin-bottom:2px;transition:all .2s;position:relative}
     .s-link:hover{background:var(--sidebar-hover);color:var(--sidebar-text);transform:translateX(3px)}
-    .s-link.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 20px rgba(22,163,106,.28),inset 0 1px 0 rgba(255,255,255,.25)} .s-link.active:hover{color:#fff;transform:none}
+    .s-link.active{background:linear-gradient(135deg,#16A36A,#2BD48E);color:#fff;box-shadow:0 8px 20px rgba(22,163,106,.28),inset 0 1px 0 rgba(255,255,255,.25)} .s-link.active:hover{color:#fff;transform:none}
     .s-link i{font-size:1.1rem;width:20px;text-align:center}
     .s-link .badge-dot{position:absolute;right:14px;background:var(--red);border-radius:99px;font-size:.6rem;padding:1px 6px;color:#fff}
     #sidebar .foot{padding:16px 12px;border-top:1px solid var(--sidebar-border)}
@@ -158,7 +158,7 @@
                 <i class="bi bi-shield-fill-check" style="color:#fff;font-size:1rem;"></i>
             </div>
             <div>
-                <h5>IES <span style="color:var(--blue2)">URBAN</span></h5>
+                <h5>IES <span style="color:#3DDC97">URBAN</span></h5>
                 <small>@(isAdmin ? "Executive" : "Urban Hub")</small>
             </div>
         </div>
@@ -191,7 +191,7 @@
                 <span>@userName</span>
             </div>
         </div>
-        <a href="/Account/Logout" class="s-link" style="color:#EF4444!important;margin:0">
+        <a href="/Account/Logout" class="s-link" style="color:#FF9B9B!important;margin:0">
             <i class="bi bi-box-arrow-left"></i>Logout
         </a>
     </div>
