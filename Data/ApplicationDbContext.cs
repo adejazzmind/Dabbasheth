@@ -16,7 +16,7 @@ namespace Dabbasheth.Data
         public DbSet<SystemSetting> SystemSettings { get; set; }
         public DbSet<SupportTicket> SupportTickets { get; set; }
         public DbSet<ChatMessage> ChatMessages { get; set; }
-        public DbSet<ContributionRecord> ContributionRecords { get; set; }
+        public DbSet<ContributionRecord> ContributionRecords { get; set; } public DbSet<AjoJoinRequest> AjoJoinRequests { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

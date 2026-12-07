@@ -456,7 +456,7 @@ namespace Dabbasheth.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddMemberToGroup(int ThriftGroupId, string UserEmail, int PayoutOrder)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Account");
+            if (!IsAdmin()) return RedirectToAction("Login", "Account"); if (await _context.ThriftPlans.AnyAsync(p => p.ThriftGroupId == ThriftGroupId && p.PayoutOrder == PayoutOrder)) { TempData["Error"] = $"Payout slot {PayoutOrder} is already taken in this group."; return RedirectToAction(nameof(AjoManagement)); } if (await _context.ThriftPlans.AnyAsync(p => p.ThriftGroupId == ThriftGroupId && p.UserEmail.ToLower() == UserEmail.ToLower())) { TempData["Error"] = "That member is already in this group."; return RedirectToAction(nameof(AjoManagement)); }
             _context.ThriftPlans.Add(new ThriftPlan
             {
                 ThriftGroupId = ThriftGroupId,

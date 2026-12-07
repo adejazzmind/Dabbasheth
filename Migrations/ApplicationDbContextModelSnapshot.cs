@@ -22,6 +22,58 @@ namespace Dabbasheth.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Dabbasheth.Models.AjoJoinRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AssignedPayoutOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("assignedpayoutorder");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decidedat");
+
+                    b.Property<string>("DecidedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("decidedby");
+
+                    b.Property<string>("DecisionNote")
+                        .HasColumnType("text")
+                        .HasColumnName("decisionnote");
+
+                    b.Property<DateTime>("RequestedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requestedat");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<int>("ThriftGroupId")
+                        .HasColumnType("integer")
+                        .HasColumnName("thriftgroupid");
+
+                    b.Property<string>("UserEmail")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("useremail");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ajojoinrequests");
+
+                    b.HasIndex("ThriftGroupId")
+                        .HasDatabaseName("ix_ajojoinrequests_thriftgroupid");
+
+                    b.ToTable("ajojoinrequests");
+                });
+
             modelBuilder.Entity("Dabbasheth.Models.ChatMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -446,6 +498,18 @@ namespace Dabbasheth.Migrations
                         .HasName("pk_wallets");
 
                     b.ToTable("wallets");
+                });
+
+            modelBuilder.Entity("Dabbasheth.Models.AjoJoinRequest", b =>
+                {
+                    b.HasOne("Dabbasheth.Models.ThriftGroup", "ThriftGroup")
+                        .WithMany()
+                        .HasForeignKey("ThriftGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ajojoinrequests_thriftgroups_thriftgroupid");
+
+                    b.Navigation("ThriftGroup");
                 });
 
             modelBuilder.Entity("Dabbasheth.Models.ContributionRecord", b =>

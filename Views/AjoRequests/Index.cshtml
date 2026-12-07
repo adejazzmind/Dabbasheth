@@ -1,0 +1,104 @@
+﻿@model Dabbasheth.Models.JoinRequestsViewModel
+@{
+    Layout = "_Layout"; ViewData["Title"] = "Join Requests";
+}
+<style>
+.jr-page{padding:28px 32px}
+.section-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);overflow:hidden;margin-bottom:24px}
+.section-head{padding:18px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jr-row{padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.jr-row:last-child{border-bottom:none}
+.jr-name{font-weight:700;font-size:.9rem;color:var(--text)}
+.jr-meta{font-size:.75rem;color:var(--muted);margin-top:2px}
+.jr-chip{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block}
+.jr-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.jr-actions form{display:flex;gap:8px;align-items:center}
+.jr-in{padding:9px 14px;border:1.5px solid var(--border);border-radius:99px;background:var(--input-bg);color:var(--text);font-size:.8rem;outline:none;font-family:'Inter',sans-serif}
+.jr-slot{width:90px}
+.jr-note{width:170px}
+.jr-btn{border:none;border-radius:99px;padding:9px 18px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.jr-btn:active{transform:scale(.95)}
+.jr-empty{padding:44px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+@@media(max-width:768px){.jr-page{padding:16px}.jr-row{flex-direction:column;align-items:flex-start}.jr-actions form{flex-wrap:wrap}}
+</style>
+
+<div class="jr-page">
+    <div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+            <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)"><i class="bi bi-person-check-fill me-2" style="color:var(--blue)"></i>Ajo Join Requests</h4>
+            <p style="color:var(--muted);font-size:.85rem;margin:0">Members apply to join a group. You decide, and you set their payout slot.</p>
+        </div>
+        <a href="/Admin/AjoManagement" style="font-size:.82rem;font-weight:700;text-decoration:none;color:var(--blue)"><i class="bi bi-arrow-left me-1"></i>Ajo Engine</a>
+    </div>
+
+    <div class="section-card">
+        <div class="section-head">
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)"><i class="bi bi-hourglass-split me-2" style="color:#F59E0B"></i>Pending Review</span>
+            <span class="jr-chip" style="background:rgba(245,158,11,.15);color:#F59E0B">@Model.Pending.Count</span>
+        </div>
+        @if (Model.Pending.Any())
+        {
+            @foreach (var r in Model.Pending)
+            {
+                <div class="jr-row">
+                    <div>
+                        <div class="jr-name">@r.FullName</div>
+                        <div class="jr-meta">@r.Email &middot; requested @r.RequestedAt.AddHours(1).ToString("dd MMM, HH:mm")</div>
+                        <div class="jr-meta" style="margin-top:6px">
+                            <span class="jr-chip" style="background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)">@r.GroupName</span>
+                            <span class="jr-chip" style="background:color-mix(in srgb,var(--blue2) 16%,transparent);color:var(--blue2)">&#8358;@r.GroupAmount.ToString("N0")</span>
+                            <span style="margin-left:6px">@r.Members@(r.Capacity > 0 ? " / " + r.Capacity : "") members</span>
+                        </div>
+                    </div>
+                    <div class="jr-actions">
+                        <form asp-action="Approve" asp-controller="AjoRequests" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <input type="number" name="payoutOrder" class="jr-in jr-slot" value="@r.NextFreeSlot" min="1" title="Payout slot" required />
+                            <button type="submit" class="jr-btn" style="background:#16A36A;color:#fff">Approve</button>
+                        </form>
+                        <form asp-action="Reject" asp-controller="AjoRequests" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <input type="text" name="note" class="jr-in jr-note" placeholder="Reason (optional)" />
+                            <button type="submit" class="jr-btn" style="background:rgba(239,68,68,.15);color:#EF4444">Reject</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="jr-empty">No requests waiting for review.</div>
+        }
+    </div>
+
+    <div class="section-card">
+        <div class="section-head">
+            <span style="font-weight:700;font-size:.9rem;color:var(--text)"><i class="bi bi-clock-history me-2" style="color:var(--blue)"></i>Recent Decisions</span>
+        </div>
+        @if (Model.Decided.Any())
+        {
+            @foreach (var r in Model.Decided)
+            {
+                var ok = r.Status == "Approved";
+                var cancelled = r.Status == "Cancelled";
+                <div class="jr-row">
+                    <div>
+                        <div class="jr-name">@r.FullName <span style="font-weight:500;color:var(--muted)">&middot; @r.GroupName</span></div>
+                        <div class="jr-meta">@r.Email@(r.DecidedAt.HasValue ? " · " + r.DecidedAt.Value.AddHours(1).ToString("dd MMM, HH:mm") : "")@(string.IsNullOrEmpty(r.DecisionNote) ? "" : " · " + r.DecisionNote)</div>
+                    </div>
+                    <div>
+                        <span class="jr-chip" style="background:@(ok ? "rgba(22,163,106,.15)" : cancelled ? "rgba(100,116,139,.18)" : "rgba(239,68,68,.15)");color:@(ok ? "#16A36A" : cancelled ? "var(--muted)" : "#EF4444")">
+                            @r.Status@(ok && r.AssignedPayoutOrder.HasValue ? " · Slot " + r.AssignedPayoutOrder : "")
+                        </span>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="jr-empty">No decisions yet.</div>
+        }
+    </div>
+</div>
