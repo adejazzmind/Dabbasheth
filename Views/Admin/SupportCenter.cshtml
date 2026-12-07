@@ -2,51 +2,57 @@
 @{ Layout = "_Layout"; ViewData["Title"] = "Support & Chat"; }
 <style>
 .px-page{padding:28px 32px}
-.section-card{background:#fff;border-radius:20px;border:1px solid #F1F5F9;overflow:hidden;margin-bottom:20px}
-.section-header{padding:18px 24px;border-bottom:1px solid #F8FAFC;display:flex;justify-content:space-between;align-items:center}
-.section-header h6{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.8px;color:#374151;margin:0}
-.customer-chat-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #F8FAFC;transition:.15s}
+.section-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);overflow:hidden;margin-bottom:20px}
+.section-header{padding:18px 24px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center}
+.section-header h6{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.8px;color:var(--text);margin:0}
+.customer-chat-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--glass-border);transition:.15s;gap:12px}
 .customer-chat-row:last-child{border-bottom:none}
-.customer-chat-row:hover{background:#F8FAFC}
+.customer-chat-row:hover{background:var(--hover-bg)}
 .av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0}
-.chat-btn{background:linear-gradient(135deg,#1A73E8,#0EA5E9);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;transition:.2s}
-.chat-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,115,232,.3);color:#fff}
-.ticket-card{margin:0 24px 16px;border-radius:16px;border:1px solid #F1F5F9;padding:18px}
+.chat-btn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:99px;padding:9px 18px;font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;transition:.2s;white-space:nowrap}
+.chat-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(59,130,246,.35);color:#fff}
+.chat-btn:active{transform:scale(.96)}
+.ticket-card{margin:0 24px 16px;border-radius:16px;border:1px solid var(--glass-border);background:var(--input-bg);padding:18px}
 .priority-bar{width:4px;border-radius:99px;align-self:stretch;flex-shrink:0}
-@@media(max-width:768px){.px-page{padding:16px}}
+.tk-msg{font-size:.82rem;color:var(--muted);font-style:italic;background:var(--glass-bg);border:1px solid var(--glass-border);padding:10px 14px;border-radius:10px;margin:0 0 10px}
+.tk-input{flex:1;border:1.5px solid var(--border);border-radius:99px;padding:9px 16px;font-size:.82rem;font-family:'Inter',sans-serif;outline:none;background:var(--input-bg);color:var(--text);transition:.2s;min-width:0}
+.tk-input:focus{border-color:var(--blue)}
+.tk-resolve{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:99px;padding:9px 20px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}
+.tk-resolve:active{transform:scale(.96)}
+@@media(max-width:768px){.px-page{padding:16px}.ticket-card{margin:0 12px 12px}.customer-chat-row{padding:14px 16px}}
 </style>
 
 <div class="px-page">
     <div class="mb-4">
-        <h4 style="font-weight:800;margin:0 0 4px">Support &amp; Chat Center</h4>
-        <p style="color:#64748B;font-size:.85rem;margin:0">Chat directly with customers and resolve tickets.</p>
+        <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)"><i class="bi bi-headset me-2" style="color:var(--blue)"></i>Support &amp; Chat Center</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Chat directly with customers and resolve tickets.</p>
     </div>
 
     @* ── DIRECT CHAT PANEL ── *@
     <div class="section-card">
         <div class="section-header">
-            <h6><i class="bi bi-chat-dots-fill me-2" style="color:#1A73E8"></i>Direct Customer Chat</h6>
-            <span style="font-size:.75rem;color:#94A3B8">@(Model.AllUsers?.Count??0) customers</span>
+            <h6><i class="bi bi-chat-dots-fill me-2" style="color:var(--blue)"></i>Direct Customer Chat</h6>
+            <span style="font-size:.75rem;color:var(--muted)">@(Model.AllUsers?.Count??0) customers</span>
         </div>
         @if(Model.AllUsers!=null&&Model.AllUsers.Any()){
             @foreach(var u in Model.AllUsers){
-                var colors=new[]{"#1A73E8","#8B5CF6","#10B981","#F59E0B","#EF4444"};
-                var color=colors[Math.Abs(u.Email.GetHashCode())%colors.Length];
+                var colors=new[]{"#3B82F6","#8B5CF6","#10B981","#F59E0B","#EF4444"};
+                var color=colors[Math.Abs((u.Email ?? "").GetHashCode())%colors.Length];
                 <div class="customer-chat-row">
-                    <div style="display:flex;align-items:center;gap:12px">
-                        <div class="av" style="background:@color">@u.FullName[0].ToString().ToUpper()</div>
-                        <div>
-                            <div style="font-weight:600;font-size:.87rem;color:#0F172A">@u.FullName</div>
-                            <div style="font-size:.73rem;color:#94A3B8">@u.Email</div>
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                        <div class="av" style="background:@color">@(u.FullName?.Length > 0 ? u.FullName[0].ToString().ToUpper() : "U")</div>
+                        <div style="min-width:0">
+                            <div style="font-weight:600;font-size:.87rem;color:var(--text)">@u.FullName</div>
+                            <div style="font-size:.73rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">@u.Email</div>
                         </div>
                     </div>
-                    <a href="/Admin/ChatWith?customerEmail=@Uri.EscapeDataString(u.Email)" class="chat-btn">
+                    <a href="/Admin/ChatWith?customerEmail=@Uri.EscapeDataString(u.Email ?? "")" class="chat-btn">
                         <i class="bi bi-chat-fill me-1"></i>Open Chat
                     </a>
                 </div>
             }
         } else {
-            <div style="padding:40px;text-align:center;color:#CBD5E1;font-size:.85rem">No customers yet</div>
+            <div style="padding:40px;text-align:center;color:var(--muted);font-size:.85rem">No customers yet</div>
         }
     </div>
 
@@ -59,24 +65,24 @@
                     <div class="ticket-card">
                         <div style="display:flex;gap:14px">
                             <div class="priority-bar" style="background:@(t.Priority=="High"?"#EF4444":t.Priority=="Medium"?"#F59E0B":"#10B981")"></div>
-                            <div style="flex:1">
+                            <div style="flex:1;min-width:0">
                                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
                                     <div>
-                                        <span style="font-weight:700;font-size:.87rem;color:#0F172A">@t.Subject</span>
-                                        <span style="font-size:.72rem;color:#94A3B8;margin-left:8px">@t.UserEmail</span>
+                                        <span style="font-weight:700;font-size:.87rem;color:var(--text)">@t.Subject</span>
+                                        <span style="font-size:.72rem;color:var(--muted);margin-left:8px">@t.UserEmail</span>
                                     </div>
                                     <div style="display:flex;align-items:center;gap:8px">
-                                        <span style="font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:99px;background:@(t.Status=="Open"?"#FFFBEB":"#ECFDF5");color:@(t.Status=="Open"?"#92400E":"#065F46")">@t.Status</span>
-                                        <span style="font-size:.7rem;color:#94A3B8">@t.CreatedAt.ToString("dd MMM")</span>
+                                        <span style="font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px;background:@(t.Status=="Open"?"rgba(245,158,11,.15)":"rgba(16,185,129,.15)");color:@(t.Status=="Open"?"#F59E0B":"#10B981")">@t.Status</span>
+                                        <span style="font-size:.7rem;color:var(--muted)">@t.CreatedAt.ToString("dd MMM")</span>
                                     </div>
                                 </div>
-                                <p style="font-size:.82rem;color:#64748B;font-style:italic;background:#F8FAFC;padding:10px 14px;border-radius:10px;margin:0 0 10px">"@t.Message"</p>
+                                <p class="tk-msg">"@t.Message"</p>
                                 @if(t.Status=="Open"){
                                     <form asp-action="ResolveTicket" method="post" style="display:flex;gap:8px">
                                         @Html.AntiForgeryToken()
                                         <input type="hidden" name="ticketId" value="@t.Id"/>
-                                        <input type="text" name="response" style="flex:1;border:1.5px solid #E2E8F0;border-radius:10px;padding:9px 14px;font-size:.82rem;font-family:'Inter',sans-serif;outline:none" placeholder="Type resolution…" required/>
-                                        <button type="submit" style="background:#1A73E8;color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif">Resolve</button>
+                                        <input type="text" name="response" class="tk-input" placeholder="Type resolution…" required/>
+                                        <button type="submit" class="tk-resolve">Resolve</button>
                                     </form>
                                 } else {
                                     <div style="font-size:.8rem;color:#10B981;font-weight:600"><i class="bi bi-check2-circle me-1"></i>@t.AdminResponse</div>
@@ -87,8 +93,8 @@
                 }
             </div>
         } else {
-            <div style="padding:50px;text-align:center;color:#CBD5E1">
-                <i class="bi bi-emoji-smile" style="font-size:3rem;display:block;margin-bottom:10px"></i>
+            <div style="padding:50px;text-align:center;color:var(--muted)">
+                <i class="bi bi-emoji-smile" style="font-size:3rem;display:block;margin-bottom:10px;opacity:.4"></i>
                 <span style="font-size:.85rem">No open complaints. All customers are happy!</span>
             </div>
         }
