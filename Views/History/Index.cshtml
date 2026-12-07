@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Dabbasheth.Models.Transaction>
+@{
+    Layout = "_Layout"; ViewData["Title"] = "History";
+    Func<Dabbasheth.Models.Transaction, bool> isIn = t => t.Type == "Credit" || t.Type == "Ajo Payout";
+    var ok = new[] { "Success", "Completed" };
+    var moneyIn = Model.Where(t => isIn(t) && ok.Contains(t.Status)).Sum(t => t.Amount);
+    var moneyOut = Model.Where(t => !isIn(t) && ok.Contains(t.Status)).Sum(t => t.Amount);
+}
+<style>
+.hs-page{padding:28px 32px;max-width:900px}
+.hs-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.hs-stat{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:18px;padding:16px 18px}
+.hs-stat small{color:var(--muted);font-size:.72rem;font-weight:600;display:block;margin-bottom:4px}
+.hs-stat b{font-size:1.2rem;font-weight:800}
+.hs-card{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:20px;overflow:hidden}
+.hs-row{padding:14px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:14px}
+.hs-row:last-child{border-bottom:none}
+.hs-ic{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.hs-d{flex:1;min-width:0}
+.hs-t{font-weight:700;font-size:.85rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-s{font-size:.72rem;color:var(--muted);margin-top:2px}
+.hs-a{text-align:right;font-weight:800;font-size:.9rem;white-space:nowrap}
+.hs-chip{font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:3px}
+.hs-empty{padding:44px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+@@media(max-width:768px){.hs-page{padding:16px}}
+</style>
+
+<div class="hs-page">
+    <div style="margin-bottom:20px">
+        <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)"><i class="bi bi-receipt me-2" style="color:var(--blue)"></i>History</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Your latest 100 transactions.</p>
+    </div>
+
+    <div class="hs-stats">
+        <div class="hs-stat"><small>Money in</small><b style="color:#16A36A">&#8358;@moneyIn.ToString("N0")</b></div>
+        <div class="hs-stat"><small>Money out</small><b style="color:var(--text)">&#8358;@moneyOut.ToString("N0")</b></div>
+    </div>
+
+    <div class="hs-card">
+        @if (Model.Any())
+        {
+            @foreach (var t in Model)
+            {
+                var inc = isIn(t);
+                var good = ok.Contains(t.Status);
+                var pend = t.Status == "Pending";
+                <div class="hs-row">
+                    <div class="hs-ic" style="background:color-mix(in srgb,@(inc ? "var(--blue2)" : "var(--blue)") 16%,transparent);color:@(inc ? "var(--blue2)" : "var(--blue)")">
+                        <i class="bi @(inc ? "bi-arrow-down-left" : "bi-arrow-up-right")"></i>
+                    </div>
+                    <div class="hs-d">
+                        <div class="hs-t">@(string.IsNullOrWhiteSpace(t.Description) ? t.Type : t.Description)</div>
+                        <div class="hs-s">@t.Type &middot; @t.Date.AddHours(1).ToString("dd MMM yyyy, HH:mm")</div>
+                    </div>
+                    <div class="hs-a">
+                        <div style="color:@(inc ? "#16A36A" : "var(--text)")">@(inc ? "+" : "-")&#8358;@t.Amount.ToString("N0")</div>
+                        <span class="hs-chip" style="background:@(good ? "rgba(22,163,106,.15)" : pend ? "rgba(245,158,11,.15)" : "rgba(239,68,68,.14)");color:@(good ? "#16A36A" : pend ? "#F59E0B" : "#EF4444")">@t.Status</span>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="hs-empty">No transactions yet.</div>
+        }
+    </div>
+</div>

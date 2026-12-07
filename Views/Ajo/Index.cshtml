@@ -1,0 +1,128 @@
+﻿@model Dabbasheth.Models.AjoBrowseViewModel
+@{
+    Layout = "_Layout"; ViewData["Title"] = "Ajo";
+}
+<style>
+.aj-page{padding:28px 32px;max-width:1100px}
+.aj-card{background:var(--glass-bg);border-radius:20px;border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);overflow:hidden;margin-bottom:24px}
+.aj-head{padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;color:var(--text)}
+.aj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:18px}
+.aj-g{background:var(--surface2);border:1px solid var(--glass-border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.aj-g h6{margin:0;font-weight:800;color:var(--text);font-size:.95rem}
+.aj-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.aj-row b{color:var(--text)}
+.aj-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);overflow:hidden}
+.aj-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.aj-btn{border:none;border-radius:99px;padding:11px 18px;font-size:.82rem;font-weight:700;cursor:pointer;width:100%;font-family:'Inter',sans-serif;transition:.2s}
+.aj-btn:active{transform:scale(.97)}
+.aj-go{background:linear-gradient(135deg,#16A36A,#2BD48E);color:#fff;box-shadow:0 6px 16px rgba(22,163,106,.3)}
+.aj-off{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--muted);cursor:default}
+.aj-chip{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-block}
+.aj-li{padding:14px 20px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.aj-li:last-child{border-bottom:none}
+.aj-n{font-weight:700;font-size:.88rem;color:var(--text)}
+.aj-m{font-size:.74rem;color:var(--muted);margin-top:2px}
+.aj-x{border:none;background:rgba(239,68,68,.14);color:#EF4444;border-radius:99px;padding:7px 14px;font-size:.74rem;font-weight:700;cursor:pointer}
+.aj-alert{padding:12px 16px;border-radius:14px;font-size:.84rem;font-weight:600;margin-bottom:18px}
+.aj-ok{background:rgba(22,163,106,.15);color:#16A36A}
+.aj-err{background:rgba(239,68,68,.14);color:#EF4444}
+.aj-empty{padding:34px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+@@media(max-width:768px){.aj-page{padding:16px}.aj-grid{padding:14px}}
+</style>
+
+<div class="aj-page">
+    <div style="margin-bottom:22px">
+        <h4 style="font-weight:800;margin:0 0 4px;color:var(--text)"><i class="bi bi-diagram-3-fill me-2" style="color:var(--blue)"></i>Ajo Groups</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin:0">Pick a group and request to join. An admin reviews your request and assigns your payout slot.</p>
+    </div>
+
+    @if (TempData["Message"] is string okMsg) { <div class="aj-alert aj-ok">@okMsg</div> }
+    @if (TempData["Error"] is string errMsg) { <div class="aj-alert aj-err">@errMsg</div> }
+
+    @if (Model.MyGroups.Any())
+    {
+        <div class="aj-card">
+            <div class="aj-head"><span><i class="bi bi-check-circle-fill me-2" style="color:var(--blue2)"></i>My Groups</span></div>
+            @foreach (var g in Model.MyGroups)
+            {
+                <div class="aj-li">
+                    <div>
+                        <div class="aj-n">@g.Name</div>
+                        <div class="aj-m">&#8358;@g.Amount.ToString("N0") &middot; @g.Members@(g.Capacity > 0 ? " / " + g.Capacity : "") members</div>
+                    </div>
+                    <div>
+                        <span class="aj-chip" style="background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)">Slot @g.PayoutOrder</span>
+                        @if (g.HasCollected) { <span class="aj-chip" style="background:rgba(22,163,106,.15);color:#16A36A">Collected</span> }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.Requests.Any())
+    {
+        <div class="aj-card">
+            <div class="aj-head"><span><i class="bi bi-clock-history me-2" style="color:var(--blue)"></i>My Requests</span></div>
+            @foreach (var r in Model.Requests)
+            {
+                var pending = r.Status == "Pending Review";
+                var ok = r.Status == "Approved";
+                var cancelled = r.Status == "Cancelled";
+                <div class="aj-li">
+                    <div>
+                        <div class="aj-n">@r.GroupName</div>
+                        <div class="aj-m">Requested @r.RequestedAt.AddHours(1).ToString("dd MMM, HH:mm")@(string.IsNullOrEmpty(r.DecisionNote) ? "" : " · " + r.DecisionNote)</div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center">
+                        <span class="aj-chip" style="background:@(ok ? "rgba(22,163,106,.15)" : pending ? "rgba(245,158,11,.15)" : cancelled ? "rgba(100,116,139,.18)" : "rgba(239,68,68,.14)");color:@(ok ? "#16A36A" : pending ? "#F59E0B" : cancelled ? "var(--muted)" : "#EF4444")">
+                            @r.Status@(ok && r.AssignedPayoutOrder.HasValue ? " · Slot " + r.AssignedPayoutOrder : "")
+                        </span>
+                        @if (pending)
+                        {
+                            <form action="/Ajo/Cancel" method="post" style="margin:0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button type="submit" class="aj-x">Cancel</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="aj-card">
+        <div class="aj-head"><span><i class="bi bi-people-fill me-2" style="color:var(--blue)"></i>Available Groups</span></div>
+        @if (Model.Groups.Any())
+        {
+            <div class="aj-grid">
+                @foreach (var g in Model.Groups)
+                {
+                    var pct = g.Capacity > 0 ? Math.Min(100, g.Members * 100 / g.Capacity) : 0;
+                    <div class="aj-g">
+                        <h6>@g.Name</h6>
+                        <div class="aj-row"><span>Amount</span><b>&#8358;@g.Amount.ToString("N0")</b></div>
+                        <div class="aj-row"><span>Duration</span><b>@g.DurationMonths month@(g.DurationMonths == 1 ? "" : "s")</b></div>
+                        <div class="aj-row"><span>Members</span><b>@g.Members@(g.Capacity > 0 ? " / " + g.Capacity : "")</b></div>
+                        @if (g.Capacity > 0) { <div class="aj-bar"><span style="width:@(pct)%"></span></div> }
+                        @if (g.State == "Open")
+                        {
+                            <form action="/Ajo/RequestJoin" method="post" style="margin:0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="groupId" value="@g.Id" />
+                                <button type="submit" class="aj-btn aj-go">Request to join</button>
+                            </form>
+                        }
+                        else if (g.State == "Pending") { <button type="button" class="aj-btn aj-off" disabled>Request pending</button> }
+                        else if (g.State == "Joined") { <button type="button" class="aj-btn aj-off" disabled>You are in this group</button> }
+                        else { <button type="button" class="aj-btn aj-off" disabled>Group full</button> }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="aj-empty">No Ajo groups are open right now. Check back soon.</div>
+        }
+    </div>
+</div>

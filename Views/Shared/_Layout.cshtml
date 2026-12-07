@@ -175,7 +175,7 @@
             <a href="/Admin/Settings"       class="s-link @(path.Contains("settings")?"active":"")"><i class="bi bi-gear-fill"></i>Settings</a>
         } else {
             <a href="/Home/Index"      class="s-link @(path.Contains("/home/index")||path=="/home"?"active":"")"><i class="bi bi-house-fill"></i>Dashboard</a>
-            <a href="/Home/Thrift"     class="s-link @(path.Contains("thrift")?"active":"")"><i class="bi bi-piggy-bank-fill"></i>Savings</a>
+            <a href="/Ajo" class="s-link @(path.Contains("/ajo")?"active":"")"><i class="bi bi-diagram-3-fill"></i>Ajo</a> <a href="/Home/Thrift"     class="s-link @(path.Contains("thrift")?"active":"")"><i class="bi bi-piggy-bank-fill"></i>Savings</a> <a href="/History" class="s-link @(path.Contains("history")?"active":"")"><i class="bi bi-receipt"></i>History</a>
             <a href="/Home/Airtime"    class="s-link @(path.Contains("airtime")?"active":"")"><i class="bi bi-phone-fill"></i>Airtime</a>
             <a href="/Home/Data"       class="s-link @(path.Contains("/home/data")?"active":"")"><i class="bi bi-wifi"></i>Data</a>
             <a href="/Home/PayBills"   class="s-link @(path.Contains("paybills")?"active":"")"><i class="bi bi-lightning-fill"></i>Bills</a>
@@ -264,10 +264,8 @@
             <a href="/Admin/AjoManagement"  class="b-item @(path.Contains("ajomanagement")?"active":"")"><i class="bi bi-diagram-3-fill"></i>Ajo</a>
         } else {
             <a href="/Home/Index"      class="b-item @(path.Contains("/home/index")||path=="/home"?"active":"")"><i class="bi bi-house-fill"></i>Home</a>
-            <a href="/Home/Thrift"     class="b-item @(path.Contains("thrift")?"active":"")"><i class="bi bi-piggy-bank-fill"></i>Savings</a>
-            <a href="/Home/Airtime"    class="b-item @(path.Contains("airtime")?"active":"")"><i class="bi bi-phone-fill"></i>Airtime</a>
-            <a href="/Home/Chat"       class="b-item @(path.Contains("chat")?"active":"")"><i class="bi bi-chat-dots-fill"></i>Chat</a>
-            <a href="/Account/Profile" class="b-item @(path.Contains("profile")?"active":"")"><i class="bi bi-person-fill"></i>Me</a>
+            <a href="/Ajo" class="b-item @(path.Contains("/ajo")?"active":"")"><i class="bi bi-diagram-3-fill"></i>Ajo</a> <a href="/Home/Thrift"     class="b-item @(path.Contains("thrift")?"active":"")"><i class="bi bi-piggy-bank-fill"></i>Savings</a> <a href="/History" class="b-item @(path.Contains("history")?"active":"")"><i class="bi bi-receipt"></i>History</a>
+            <a href="/Account/Profile" class="b-item @(path.Contains("profile")?"active":"")"><i class="bi bi-person-fill"></i>Profile</a>
         }
     </div>
 </nav>
